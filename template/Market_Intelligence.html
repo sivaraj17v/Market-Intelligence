@@ -24,7 +24,7 @@ main{min-width:0}.overview{border:1px solid var(--border);background:var(--surfa
 .metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.metric{border:1px solid var(--border);border-radius:6px;padding:11px;background:var(--surface-2);min-width:0}.metric span{display:block;color:var(--muted);font-size:11px}.metric strong{display:block;font:500 17px var(--mono);margin:5px 0;overflow-wrap:anywhere}.metric small{color:var(--subtle);font:10px var(--mono)}
 .segment{border:1px solid var(--border);background:var(--surface);border-radius:var(--radius);margin-bottom:14px;overflow:hidden;scroll-margin-top:18px}
 .segment-head{display:flex;align-items:center;gap:12px;padding:15px 17px;border-bottom:1px solid var(--border)}.segment-no{font:12px var(--mono);color:var(--subtle)}.segment-title{flex:1}.segment-body{padding:16px 17px}
-.group{border:1px solid var(--border);border-radius:6px;margin:10px 0;background:var(--surface)}.group summary{cursor:pointer;list-style:none;padding:11px 13px;font-weight:500;font-size:13px;display:flex;align-items:center;gap:8px}.group summary::-webkit-details-marker{display:none}.group summary:after{content:"+";margin-left:auto;color:var(--muted);font:16px var(--mono)}.group[open] summary:after{content:"−"}.group-content{padding:0 13px 13px}
+.group{border:1px solid var(--border);border-radius:6px;margin:10px 0;background:var(--surface)}.group-title{position:relative;min-height:44px;padding:12px 14px;display:flex;align-items:center;line-height:1.4;gap:8px;font-weight:600;font-size:13px;border-bottom:1px solid var(--line);cursor:default}.group-content{padding:0 13px 13px}
 table{border-collapse:collapse;width:100%;font-size:12px;min-width:650px}th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--border)}th{color:var(--muted);font-weight:500;background:var(--surface-2);white-space:nowrap}td{color:var(--text)}.table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:6px;margin:10px 0}
 .placeholder{color:var(--muted);font-style:italic}.tag{display:inline-block;border:1px solid var(--border);border-radius:999px;padding:2px 7px;color:var(--muted);font:10px var(--mono)}
 .tools{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}input,select{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:8px 10px;font:12px var(--font)}input{min-width:220px}
@@ -32,7 +32,7 @@ table{border-collapse:collapse;width:100%;font-size:12px;min-width:650px}th,td{t
 footer{max-width:1440px;margin:auto;padding:0 28px 28px;color:var(--subtle);font-size:11px}
 @media(max-width:980px){.shell{grid-template-columns:1fr}.sidebar{position:relative;top:auto;max-height:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}.sidebar-title{grid-column:1/-1}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.top-inner{padding:18px 14px;align-items:flex-start;flex-direction:column}.shell{padding:13px}.sidebar{grid-template-columns:1fr 1fr}.metrics{grid-template-columns:1fr 1fr}h1{font-size:25px}.segment-body{padding:12px}.segment-head{padding:13px}}
-@media print{.topbar,.sidebar,.actions,.tools{display:none!important}body{background:#fff;color:#111}.shell{display:block;padding:0}.segment,.overview{break-inside:avoid;background:#fff;color:#111;border-color:#bbb}.segment{margin-bottom:10px}.group{break-inside:avoid}.group:not([open])>.group-content{display:block}p,td{color:#222}th{background:#eee;color:#111}footer{color:#555}}
+@media print{.topbar,.sidebar,.actions,.tools{display:none!important}body{background:#fff;color:#111}.shell{display:block;padding:0}.segment,.overview{break-inside:avoid;background:#fff;color:#111;border-color:#bbb}.segment{margin-bottom:10px}.group{break-inside:avoid}.group-content{display:block}p,td{color:#222}th{background:#eee;color:#111}footer{color:#555}}
 
 /* Editorial media, source links and responsive reading refinements */
 :root{--reading-width:78ch;--tap:42px}
@@ -53,7 +53,7 @@ main{min-width:0;max-width:100%}
 button,input,select,.sidebar a{min-height:var(--tap)}
 input,select{max-width:100%}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-@media(max-width:760px){.media-card{grid-template-columns:1fr;gap:10px}.media-card img{max-height:260px}.segment-body,.group-content{line-height:1.68}.segment-body p,.group-content p{max-width:none}.sidebar a{padding:9px 8px}.group summary{min-height:var(--tap);display:flex;align-items:center;gap:10px}.group summary:after{margin-left:auto;float:none}}
+@media(max-width:760px){.media-card{grid-template-columns:1fr;gap:10px}.media-card img{max-height:260px}.segment-body,.group-content{line-height:1.68}.segment-body p,.group-content p{max-width:none}.sidebar a{padding:9px 8px}.group-title{position:relative;min-height:44px;padding:12px 14px;display:flex;align-items:center;line-height:1.4;gap:8px;font-weight:600;font-size:13px;border-bottom:1px solid var(--line);cursor:default}}
 @media(max-width:420px){.metrics,.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.metric{padding:9px}.metric strong,.metric b{font-size:15px}.segment-head h2{font-size:16px}.sidebar{grid-template-columns:1fr}.actions button{flex:1}.meta{gap:6px 12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
@@ -61,9 +61,9 @@ input,select{max-width:100%}
 :root{--drawer-width:min(86vw,320px)}
 .mobile-menu-trigger,.nav-backdrop{display:none}
 .sidebar{z-index:40;overscroll-behavior:contain}
-.group summary{position:relative;min-height:44px;padding:12px 42px 12px 14px;display:flex;align-items:center;line-height:1.4;gap:8px}
-.group summary:after{content:"+";position:absolute;right:14px;top:50%;transform:translateY(-50%);font:18px/1 var(--mono);color:var(--muted)}
-.group[open]>summary:after{content:"−"}
+.group-title{position:relative;min-height:44px;padding:12px 14px;display:flex;align-items:center;line-height:1.4;gap:8px;font-weight:600;font-size:13px;border-bottom:1px solid var(--line);cursor:default}
+
+
 .group-content{min-width:0;overflow-wrap:anywhere;padding:2px 14px 16px}
 .segment-body{min-width:0;padding:clamp(12px,2vw,20px)}
 .segment-head{min-width:0;align-items:flex-start}.segment-head h2{min-width:0;overflow-wrap:anywhere;line-height:1.35}
@@ -90,7 +90,7 @@ input,select{max-width:100%}
   .segment-head h2{font-size:clamp(16px,4.4vw,19px)!important}
   .segment-body{padding:10px!important}
   .group{margin:8px 0;border-radius:7px}
-  .group summary{font-size:13px;min-height:48px;padding:13px 42px 13px 12px}
+  .group-title{position:relative;min-height:44px;padding:12px 14px;display:flex;align-items:center;line-height:1.4;gap:8px;font-weight:600;font-size:13px;border-bottom:1px solid var(--line);cursor:default}
   .group-content{padding:2px 12px 14px!important;font-size:13px;line-height:1.68}
   .group-content p{max-width:none;margin:9px 0 13px;overflow-wrap:anywhere}
   .group-content h2,.group-content h3{line-height:1.35;margin:15px 0 8px}
@@ -106,7 +106,7 @@ input,select{max-width:100%}
 }
 @media(max-width:380px){.grid,.metrics{grid-template-columns:minmax(0,1fr)!important}.segment-no{font-size:10px}.segment-head .tag{display:none}.actions{flex-direction:column}.actions button{width:100%}}
 @media(prefers-reduced-motion:reduce){.sidebar,.nav-backdrop{transition:none!important}}
-@media print{.mobile-menu-trigger,.nav-backdrop{display:none!important}.sidebar{display:none!important}.group:not([open])>.group-content{display:block!important}}
+@media print{.mobile-menu-trigger,.nav-backdrop{display:none!important}.sidebar{display:none!important}.group-content{display:block!important}}
 </style>
 </head>
 <body>
@@ -141,115 +141,84 @@ input,select{max-width:100%}
 </section>
 
 <section class="segment" id="s01"><div class="segment-head"><span class="segment-no">01</span><h2 class="segment-title">Market Snapshot &amp; Executive Intelligence</h2><span class="tag">OVERVIEW</span></div><div class="segment-body">
-<details class="group" open><summary>1.1 Executive briefing</summary><div class="group-content">{{EXECUTIVE_BRIEFING_HTML}}</div></details>
-<details class="group" open><summary>1.2 Global and India market dashboard</summary><div class="group-content">{{GLOBAL_INDIA_MARKET_DASHBOARD_HTML}}</div></details>
-<details class="group"><summary>1.3 Highest-impact developments and surprises</summary><div class="group-content">{{HIGHEST_IMPACT_DEVELOPMENTS_HTML}}</div></details>
+<section class="group"><div class="group-title">1.1 Executive briefing</div><div class="group-content">{{EXECUTIVE_BRIEFING_HTML}}</div></section>
+<section class="group"><div class="group-title">1.2 Global and India market dashboard</div><div class="group-content">{{GLOBAL_INDIA_MARKET_DASHBOARD_HTML}}</div></section>
+<section class="group"><div class="group-title">1.3 Highest-impact developments and surprises</div><div class="group-content">{{HIGHEST_IMPACT_DEVELOPMENTS_HTML}}</div></section>
 </div></section>
 
 <section class="segment" id="s02"><div class="segment-head"><span class="segment-no">02</span><h2 class="segment-title">Global Economy, Macro &amp; Geopolitics</h2><span class="tag">GLOBAL</span></div><div class="segment-body">
-<details class="group" open><summary>2.1 Major economies and central banks</summary><div class="group-content">{{MAJOR_ECONOMIES_CENTRAL_BANKS_HTML}}</div></details>
-<details class="group"><summary>2.2 Growth, inflation, rates and liquidity</summary><div class="group-content">{{MACRO_REGIME_DASHBOARD_HTML}}</div></details>
-<details class="group"><summary>2.3 Geopolitics, trade and policy</summary><div class="group-content">{{GEOPOLITICS_TRADE_POLICY_HTML}}</div></details>
-<details class="group"><summary>2.4 Global event implications</summary><div class="group-content">{{GLOBAL_EVENT_IMPLICATIONS_HTML}}</div></details>
+<section class="group"><div class="group-title">2.1 Major economies and central banks</div><div class="group-content">{{MAJOR_ECONOMIES_CENTRAL_BANKS_HTML}}</div></section>
+<section class="group"><div class="group-title">2.2 Growth, inflation, rates and liquidity</div><div class="group-content">{{MACRO_REGIME_DASHBOARD_HTML}}</div></section>
+<section class="group"><div class="group-title">2.3 Geopolitics, trade and policy</div><div class="group-content">{{GEOPOLITICS_TRADE_POLICY_HTML}}</div></section>
+<section class="group"><div class="group-title">2.4 Global event implications</div><div class="group-content">{{GLOBAL_EVENT_IMPLICATIONS_HTML}}</div></section>
 </div></section>
 
 <section class="segment" id="s03"><div class="segment-head"><span class="segment-no">03</span><h2 class="segment-title">Global Commodity Intelligence</h2><span class="tag">COMMODITIES</span></div><div class="segment-body">
-<details class="group" open><summary>3.1 Crude oil</summary><div class="group-content">{{CRUDE_ANALYSIS_HTML}}</div></details>
-<details class="group"><summary>3.2 Gold</summary><div class="group-content">{{GOLD_ANALYSIS_HTML}}</div></details>
-<details class="group"><summary>3.3 Silver</summary><div class="group-content">{{SILVER_ANALYSIS_HTML}}</div></details>
-<details class="group"><summary>3.4 Natural gas</summary><div class="group-content">{{NATURAL_GAS_ANALYSIS_HTML}}</div></details>
-<details class="group"><summary>3.5 Copper and industrial metals</summary><div class="group-content">{{INDUSTRIAL_METALS_ANALYSIS_HTML}}</div></details>
-<details class="group"><summary>3.6 Commodity comparison dashboard</summary><div class="group-content">{{COMMODITY_COMPARISON_HTML}}</div></details>
+<section class="group"><div class="group-title">3.1 Crude oil</div><div class="group-content">{{CRUDE_ANALYSIS_HTML}}</div></section>
+<section class="group"><div class="group-title">3.2 Gold</div><div class="group-content">{{GOLD_ANALYSIS_HTML}}</div></section>
+<section class="group"><div class="group-title">3.3 Silver</div><div class="group-content">{{SILVER_ANALYSIS_HTML}}</div></section>
+<section class="group"><div class="group-title">3.4 Natural gas</div><div class="group-content">{{NATURAL_GAS_ANALYSIS_HTML}}</div></section>
+<section class="group"><div class="group-title">3.5 Copper and industrial metals</div><div class="group-content">{{INDUSTRIAL_METALS_ANALYSIS_HTML}}</div></section>
+<section class="group"><div class="group-title">3.6 Commodity comparison dashboard</div><div class="group-content">{{COMMODITY_COMPARISON_HTML}}</div></section>
 </div></section>
 
 <section class="segment" id="s04"><div class="segment-head"><span class="segment-no">04</span><h2 class="segment-title">Forex, Bonds &amp; Liquidity</h2><span class="tag">CURRENCY / RATES</span></div><div class="segment-body">
-<details class="group" open><summary>4.1 USD/INR</summary><div class="group-content">{{USDINR_ANALYSIS_HTML}}</div></details>
-<details class="group"><summary>4.2 Other major currencies</summary><div class="group-content">{{OTHER_FX_ANALYSIS_HTML}}</div></details>
-<details class="group"><summary>4.3 Bonds, yields and liquidity</summary><div class="group-content">{{BONDS_YIELDS_LIQUIDITY_HTML}}</div></details>
-<details class="group"><summary>4.4 Cross-market rates dashboard</summary><div class="group-content">{{CURRENCY_RATES_DASHBOARD_HTML}}</div></details>
+<section class="group"><div class="group-title">4.1 USD/INR</div><div class="group-content">{{USDINR_ANALYSIS_HTML}}</div></section>
+<section class="group"><div class="group-title">4.2 Other major currencies</div><div class="group-content">{{OTHER_FX_ANALYSIS_HTML}}</div></section>
+<section class="group"><div class="group-title">4.3 Bonds, yields and liquidity</div><div class="group-content">{{BONDS_YIELDS_LIQUIDITY_HTML}}</div></section>
+<section class="group"><div class="group-title">4.4 Cross-market rates dashboard</div><div class="group-content">{{CURRENCY_RATES_DASHBOARD_HTML}}</div></section>
 </div></section>
 
 <section class="segment" id="s05"><div class="segment-head"><span class="segment-no">05</span><h2 class="segment-title">Indian Equity Market Intelligence</h2><span class="tag">INDIA</span></div><div class="segment-body">
-<details class="group" open><summary>5.1 Benchmark indices</summary><div class="group-content">{{INDIA_BENCHMARK_INDICES_HTML}}</div></details>
-<details class="group"><summary>5.2 Sector performance and breadth</summary><div class="group-content">{{SECTOR_PERFORMANCE_BREADTH_HTML}}</div></details>
-<details class="group"><summary>5.3 FII / DII and market participation</summary><div class="group-content">{{FII_DII_MARKET_PARTICIPATION_HTML}}</div></details>
-<details class="group"><summary>5.4 India market drivers and outlook</summary><div class="group-content">{{INDIA_MARKET_OUTLOOK_HTML}}</div></details>
+<section class="group"><div class="group-title">5.1 Benchmark indices</div><div class="group-content">{{INDIA_BENCHMARK_INDICES_HTML}}</div></section>
+<section class="group"><div class="group-title">5.2 Sector performance and breadth</div><div class="group-content">{{SECTOR_PERFORMANCE_BREADTH_HTML}}</div></section>
+<section class="group"><div class="group-title">5.3 FII / DII and market participation</div><div class="group-content">{{FII_DII_MARKET_PARTICIPATION_HTML}}</div></section>
+<section class="group"><div class="group-title">5.4 India market drivers and outlook</div><div class="group-content">{{INDIA_MARKET_OUTLOOK_HTML}}</div></section>
 </div></section>
 
 <section class="segment" id="s06"><div class="segment-head"><span class="segment-no">06</span><h2 class="segment-title">Company News &amp; Equity Opportunities</h2><span class="tag">STOCK RADAR</span></div><div class="segment-body">
 <div class="tools"><input id="stockSearch" type="search" placeholder="Search company, ticker or catalyst"><select id="impactFilter"><option value="">All impact types</option><option value="positive">Positive</option><option value="negative">Negative</option><option value="mixed">Mixed</option></select></div>
-<details class="group" open><summary>6.1 Highest-impact corporate headlines</summary><div class="group-content" id="stockTable">{{CORPORATE_HEADLINES_HTML}}</div></details>
-<details class="group"><summary>6.2 Earnings, guidance and financial quality</summary><div class="group-content">{{EARNINGS_GUIDANCE_HTML}}</div></details>
-<details class="group"><summary>6.3 Orders, capex, M&amp;A and corporate actions</summary><div class="group-content">{{CORPORATE_ACTIONS_HTML}}</div></details>
-<details class="group"><summary>6.4 Regulatory, legal and governance</summary><div class="group-content">{{REGULATORY_GOVERNANCE_HTML}}</div></details>
-<details class="group"><summary>6.5 Sector-wise stock impact</summary><div class="group-content">{{SECTOR_STOCK_IMPACT_HTML}}</div></details>
-<details class="group"><summary>6.6 Priority stock watchlist</summary><div class="group-content">{{PRIORITY_STOCK_WATCHLIST_HTML}}</div></details>
+<section class="group"><div class="group-title">6.1 Highest-impact corporate headlines</div><div class="group-content" id="stockTable">{{CORPORATE_HEADLINES_HTML}}</div></section>
+<section class="group"><div class="group-title">6.2 Earnings, guidance and financial quality</div><div class="group-content">{{EARNINGS_GUIDANCE_HTML}}</div></section>
+<section class="group"><div class="group-title">6.3 Orders, capex, M&amp;A and corporate actions</div><div class="group-content">{{CORPORATE_ACTIONS_HTML}}</div></section>
+<section class="group"><div class="group-title">6.4 Regulatory, legal and governance</div><div class="group-content">{{REGULATORY_GOVERNANCE_HTML}}</div></section>
+<section class="group"><div class="group-title">6.5 Sector-wise stock impact</div><div class="group-content">{{SECTOR_STOCK_IMPACT_HTML}}</div></section>
+<section class="group"><div class="group-title">6.6 Priority stock watchlist</div><div class="group-content">{{PRIORITY_STOCK_WATCHLIST_HTML}}</div></section>
 </div></section>
 
 <section class="segment" id="s07"><div class="segment-head"><span class="segment-no">07</span><h2 class="segment-title">Futures, Options &amp; Open Interest</h2><span class="tag">DERIVATIVES</span></div><div class="segment-body">
-<details class="group" open><summary>7.1 Index derivatives — NIFTY, SENSEX, BANKNIFTY</summary><div class="group-content">{{INDEX_DERIVATIVES_HTML}}</div></details>
-<details class="group"><summary>7.2 MCX — Gold, Crude, Silver</summary><div class="group-content">{{MCX_DERIVATIVES_HTML}}</div></details>
-<details class="group"><summary>7.3 OI interpretation and option-chain structure</summary><div class="group-content">{{OI_OPTION_CHAIN_HTML}}</div></details>
-<details class="group"><summary>7.4 FII derivatives positioning</summary><div class="group-content">{{FII_DERIVATIVES_HTML}}</div></details>
-<details class="group"><summary>7.5 Six-instrument conditional trade screen</summary><div class="group-content">{{SIX_INSTRUMENT_TRADE_SCREEN_HTML}}</div></details>
+<section class="group"><div class="group-title">7.1 Index derivatives — NIFTY, SENSEX, BANKNIFTY</div><div class="group-content">{{INDEX_DERIVATIVES_HTML}}</div></section>
+<section class="group"><div class="group-title">7.2 MCX — Gold, Crude, Silver</div><div class="group-content">{{MCX_DERIVATIVES_HTML}}</div></section>
+<section class="group"><div class="group-title">7.3 OI interpretation and option-chain structure</div><div class="group-content">{{OI_OPTION_CHAIN_HTML}}</div></section>
+<section class="group"><div class="group-title">7.4 FII derivatives positioning</div><div class="group-content">{{FII_DERIVATIVES_HTML}}</div></section>
+<section class="group"><div class="group-title">7.5 Six-instrument conditional trade screen</div><div class="group-content">{{SIX_INSTRUMENT_TRADE_SCREEN_HTML}}</div></section>
 </div></section>
 
 <section class="segment" id="s08"><div class="segment-head"><span class="segment-no">08</span><h2 class="segment-title">Charts, Trends &amp; Market Structure</h2><span class="tag">TECHNICALS</span></div><div class="segment-body">
-<details class="group" open><summary>8.1 Multi-timeframe technical dashboard</summary><div class="group-content">{{MULTI_TIMEFRAME_TECHNICALS_HTML}}</div></details>
-<details class="group"><summary>8.2 Price action, levels and volatility</summary><div class="group-content">{{PRICE_ACTION_LEVELS_VOLATILITY_HTML}}</div></details>
-<details class="group"><summary>8.3 Breakout / breakdown watch</summary><div class="group-content">{{BREAKOUT_BREAKDOWN_HTML}}</div></details>
+<section class="group"><div class="group-title">8.1 Multi-timeframe technical dashboard</div><div class="group-content">{{MULTI_TIMEFRAME_TECHNICALS_HTML}}</div></section>
+<section class="group"><div class="group-title">8.2 Price action, levels and volatility</div><div class="group-content">{{PRICE_ACTION_LEVELS_VOLATILITY_HTML}}</div></section>
+<section class="group"><div class="group-title">8.3 Breakout / breakdown watch</div><div class="group-content">{{BREAKOUT_BREAKDOWN_HTML}}</div></section>
 </div></section>
 
 <section class="segment" id="s09"><div class="segment-head"><span class="segment-no">09</span><h2 class="segment-title">Quantitative Analysis, Strategy &amp; Forecasts</h2><span class="tag">OUTLOOK</span></div><div class="segment-body">
-<details class="group" open><summary>9.1 Intermarket relationships and divergences</summary><div class="group-content">{{INTERMARKET_ANALYSIS_HTML}}</div></details>
-<details class="group"><summary>9.2 Transparent quantitative scoring</summary><div class="group-content">{{QUANTITATIVE_SCORING_HTML}}</div></details>
-<details class="group"><summary>9.3 Bull, base and bear scenarios</summary><div class="group-content">{{FORECAST_SCENARIOS_HTML}}</div></details>
-<details class="group"><summary>9.4 Trade planning and risk/reward</summary><div class="group-content">{{TRADE_PLANNING_HTML}}</div></details>
-<details class="group"><summary>9.5 Consolidated outlook</summary><div class="group-content">{{CONSOLIDATED_OUTLOOK_HTML}}</div></details>
+<section class="group"><div class="group-title">9.1 Intermarket relationships and divergences</div><div class="group-content">{{INTERMARKET_ANALYSIS_HTML}}</div></section>
+<section class="group"><div class="group-title">9.2 Transparent quantitative scoring</div><div class="group-content">{{QUANTITATIVE_SCORING_HTML}}</div></section>
+<section class="group"><div class="group-title">9.3 Bull, base and bear scenarios</div><div class="group-content">{{FORECAST_SCENARIOS_HTML}}</div></section>
+<section class="group"><div class="group-title">9.4 Trade planning and risk/reward</div><div class="group-content">{{TRADE_PLANNING_HTML}}</div></section>
+<section class="group"><div class="group-title">9.5 Consolidated outlook</div><div class="group-content">{{CONSOLIDATED_OUTLOOK_HTML}}</div></section>
 </div></section>
 
 <section class="segment" id="s10"><div class="segment-head"><span class="segment-no">10</span><h2 class="segment-title">Risk Monitoring, Events &amp; Performance</h2><span class="tag">CONTROL ROOM</span></div><div class="segment-body">
-<details class="group" open><summary>10.1 Upcoming macro and market events</summary><div class="group-content">{{UPCOMING_EVENTS_HTML}}</div></details>
-<details class="group"><summary>10.2 Corporate calendar</summary><div class="group-content">{{CORPORATE_CALENDAR_HTML}}</div></details>
-<details class="group"><summary>10.3 Risk register</summary><div class="group-content">{{RISK_REGISTER_HTML}}</div></details>
-<details class="group"><summary>10.4 Previous forecast performance</summary><div class="group-content">{{FORECAST_PERFORMANCE_HTML}}</div></details>
-<details class="group" open><summary>10.5 Final verdict</summary><div class="group-content">{{FINAL_VERDICT_HTML}}</div></details>
-<details class="group"><summary>10.6 Closing market, stock and derivatives dashboards</summary><div class="group-content">{{CLOSING_DASHBOARDS_HTML}}</div></details>
+<section class="group"><div class="group-title">10.1 Upcoming macro and market events</div><div class="group-content">{{UPCOMING_EVENTS_HTML}}</div></section>
+<section class="group"><div class="group-title">10.2 Corporate calendar</div><div class="group-content">{{CORPORATE_CALENDAR_HTML}}</div></section>
+<section class="group"><div class="group-title">10.3 Risk register</div><div class="group-content">{{RISK_REGISTER_HTML}}</div></section>
+<section class="group"><div class="group-title">10.4 Previous forecast performance</div><div class="group-content">{{FORECAST_PERFORMANCE_HTML}}</div></section>
+<section class="group"><div class="group-title">10.5 Final verdict</div><div class="group-content">{{FINAL_VERDICT_HTML}}</div></section>
+<section class="group"><div class="group-title">10.6 Closing market, stock and derivatives dashboards</div><div class="group-content">{{CLOSING_DASHBOARDS_HTML}}</div></section>
 </div></section>
 
 <section class="segment" id="sources"><div class="segment-head"><span class="segment-no">—</span><h2 class="segment-title">Sources, Methodology &amp; Data Limitations</h2></div><div class="segment-body">{{SOURCES_METHODOLOGY_LIMITATIONS_HTML}}</div></section>
 </main></div>
 <footer>Market Intelligence · Research and analysis, not personalized investment advice. No trade is guaranteed. All market data must carry venue, contract, expiry, unit and timestamp.</footer>
-<script>
-(function(){
-  const root=document.documentElement, toggle=document.getElementById('themeToggle');
-  const saved=localStorage.getItem('mi-theme');
-  if(saved==='light')root.dataset.theme='light';
-  toggle?.addEventListener('click',()=>{const next=root.dataset.theme==='light'?'dark':'light';root.dataset.theme=next;localStorage.setItem('mi-theme',next);});
-  const search=document.getElementById('stockSearch'), impact=document.getElementById('impactFilter'), table=document.getElementById('stockTable');
-  function filter(){if(!table)return;const q=(search?.value||'').toLowerCase(),f=(impact?.value||'').toLowerCase();table.querySelectorAll('tbody tr').forEach(row=>{const t=row.innerText.toLowerCase();row.hidden=!(t.includes(q)&&(!f||t.includes(f)));});}
-  search?.addEventListener('input',filter);impact?.addEventListener('change',filter);
-  const links=[...document.querySelectorAll('.sidebar a')], sections=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
-  if('IntersectionObserver' in window){const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id));}}),{rootMargin:'-15% 0px -75% 0px'});sections.forEach(s=>io.observe(s));}
-})();
-</script>
 
-<script>
-(function(){
- const body=document.body, menu=document.getElementById('mobileMenuButton'), nav=document.getElementById('reportNavigation'), backdrop=document.getElementById('navBackdrop');
- if(!menu||!nav||!backdrop)return;
- const mobile=window.matchMedia('(max-width:760px)');
- function closeNav(){body.classList.remove('nav-open');menu.setAttribute('aria-expanded','false');}
- function openNav(){body.classList.add('nav-open');menu.setAttribute('aria-expanded','true');}
- menu.addEventListener('click',()=>body.classList.contains('nav-open')?closeNav():openNav());
- backdrop.addEventListener('click',closeNav);
- nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeNav));
- document.addEventListener('keydown',e=>{if(e.key==='Escape')closeNav();});
- mobile.addEventListener('change',()=>{closeNav();if(!mobile.matches)nav.removeAttribute('aria-hidden');});
- // Mobile uses a tidy single-open accordion; desktop keeps independent disclosure panels.
- const groups=[...document.querySelectorAll('details.group')];
- function syncAccordion(){if(mobile.matches){groups.forEach((d,i)=>{d.open=false;d.addEventListener('toggle',()=>{if(d.open&&mobile.matches)groups.forEach(other=>{if(other!==d)other.open=false;});});});}}
- syncAccordion();
-})();
-</script>
 </body></html>
