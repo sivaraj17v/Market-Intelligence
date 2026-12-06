@@ -195,8 +195,37 @@ button:hover{border-color:var(--subtle)}
  .group-content>.grid{gap:9px!important}
  .group-content>.grid>.metric{padding:11px 10px}
 }
+
+/* Header refinement: clear title hierarchy and polished, theme-aware icon actions */
+.topbar .top-inner{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.topbar .top-inner>div:first-child{min-width:0}
+.topbar .eyebrow{font-size:11px;font-weight:650;letter-spacing:.13em;color:var(--accent);margin-bottom:7px}
+.topbar h1{margin:0 0 10px;font-size:clamp(28px,3vw,38px);line-height:1.08;letter-spacing:-.045em}
+.topbar .meta{gap:6px 15px}
+.topbar .actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex:0 0 auto;margin:0 0 0 auto;padding:6px;border:1px solid var(--line);border-radius:14px;background:var(--surface2);box-shadow:0 3px 12px #00000012}
+.topbar .actions .icon-action{width:44px;height:44px;min-width:44px;min-height:44px;flex:0 0 44px;padding:0;border-radius:10px;border:1px solid transparent;background:transparent;color:var(--text);display:inline-flex;align-items:center;justify-content:center;transition:background .16s ease,border-color .16s ease,transform .16s ease}
+.topbar .actions .icon-action svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.topbar .actions .icon-action:hover{background:var(--surface3);border-color:var(--line);transform:translateY(-1px)}
+.topbar .actions .icon-action:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.topbar .actions .icon-action:active{transform:translateY(0)}
+@media(max-width:760px){
+ .topbar .top-inner{align-items:flex-start;flex-direction:row;gap:12px;padding:18px 15px}
+ .topbar .top-inner>div:first-child{flex:1 1 auto}
+ .topbar h1{font-size:clamp(25px,6.5vw,32px);margin-bottom:9px}
+ .topbar .meta{font-size:11px;gap:5px 10px}
+ .topbar .actions{flex:0 0 auto;gap:3px;padding:4px;border-radius:12px;margin:0}
+ .topbar .actions .icon-action{width:38px;height:38px;min-width:38px;min-height:38px;flex-basis:38px;border-radius:9px}
+ .topbar .actions .icon-action svg{width:17px;height:17px}
+}
+@media(max-width:430px){
+ .topbar .top-inner{flex-wrap:wrap}
+ .topbar .actions{margin-left:auto}
+ .topbar .top-inner>div:first-child{flex-basis:100%;order:0}
+ .topbar .actions{order:1;margin-top:0}
+}
+@media(prefers-reduced-motion:reduce){.topbar .actions .icon-action{transition:none}}
 </style></head><body>
-<header class="topbar"><div class="top-inner"><div><div class="eyebrow">Research desk / Daily intelligence</div><h1>Market Intelligence</h1><div class="meta"><span>Sunday, 6 December 2026</span><span>Research timestamp 13:22 IST</span><span>Asia/Kolkata</span><span>Market status: closed Sunday · Indian last referenced session 4 Dec 2026</span></div></div><div class="actions" aria-label="Report tools">
+<header class="topbar"><div class="top-inner"><div><div class="eyebrow">Daily intelligence</div><h1>Market Intelligence</h1><div class="meta"><span>Sunday, 6 December 2026</span><span>Research timestamp 13:22 IST</span><span>Asia/Kolkata</span><span>Market status: closed Sunday · Indian last referenced session 4 Dec 2026</span></div></div><div class="actions" aria-label="Report tools">
 <button class="icon-action" id="themeToggle" type="button" aria-label="Switch to light mode" title="Switch to light mode"><svg class="action-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg></button>
 <button class="icon-action" type="button" onclick="window.print()" aria-label="Print or save as PDF" title="Print / Save PDF"><svg class="action-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><path d="M6 14h12v7H6zM18 12h.01"></path></svg></button>
 <button class="icon-action" type="button" onclick="downloadReport()" aria-label="Download Markdown report" title="Download Markdown report"><svg class="action-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5M12 15V3"></path></svg></button>
