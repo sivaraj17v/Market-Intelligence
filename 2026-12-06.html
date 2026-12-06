@@ -410,7 +410,7 @@ function downloadReport(){const md='# Daily Global Market, News-Impact & Equity 
 <script>
 (function(){
  document.querySelectorAll('details.group').forEach(function(d){d.open=false;const s=d.querySelector(':scope > summary');if(s){s.setAttribute('aria-label',(s.innerText||'Subsection').trim()+' — expand');s.addEventListener('click',function(){s.setAttribute('aria-label',(s.innerText||'Subsection').trim()+(d.open?' — collapse':' — expand'));});}});
- document.querySelectorAll('.group-content h2,.group-content h3').forEach(function(h){h.textContent=h.textContent.replace(/^\\s*\\d+(?:\\.\\d+)*[.)]?\\s+/,'');});
+ document.querySelectorAll('.group-content h2,.group-content h3').forEach(function(h){h.textContent=h.textContent.replace(/^\s*\d+(?:\.\d+)*[.)]?\s+/,'');});
  const m=document.getElementById('mobileMenuButton');if(m){m.innerHTML='<span class="menu-glyph" aria-hidden="true">☰</span>';m.setAttribute('aria-label','Open report navigation');}
 })();
 </script>
