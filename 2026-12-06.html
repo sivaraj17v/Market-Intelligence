@@ -160,6 +160,14 @@ button:hover{border-color:var(--subtle)}
  .mobile-menu-trigger{display:inline-flex!important;position:fixed!important;z-index:80!important;left:13px!important;right:auto!important;top:auto!important;bottom:calc(14px + env(safe-area-inset-bottom))!important;width:48px!important;height:48px!important;min-height:48px!important;padding:0!important;align-items:center!important;justify-content:center!important;gap:0!important;border-radius:999px!important;background:var(--text)!important;color:var(--bg)!important;border:1px solid var(--text)!important;box-shadow:var(--shadow)!important}
  .mobile-menu-trigger .menu-glyph{font-size:21px;line-height:1}
 }
+/* Compact icon-only report actions */
+.actions{display:flex;align-items:center;justify-content:flex-end;gap:9px;flex:0 0 auto;margin-left:auto}
+.actions .icon-action{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;border-radius:10px;background:var(--surface2);color:var(--text);border:1px solid var(--line);transition:background .15s ease,border-color .15s ease,transform .15s ease}
+.actions .icon-action:hover{background:var(--surface3);border-color:var(--accent)}
+.actions .icon-action:active{transform:translateY(1px)}
+.action-icon{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:760px){.top-inner{flex-direction:row!important;align-items:flex-start!important;justify-content:space-between!important;flex-wrap:wrap!important}.top-inner>div:first-child{min-width:0;flex:1 1 100%}.actions{width:auto!important;flex:0 0 auto!important;margin:0 0 2px auto!important;gap:8px}.actions .icon-action{width:42px;height:42px;min-width:42px;min-height:42px;padding:0!important;flex:0 0 42px!important}}
+@media(max-width:390px){.actions{display:flex!important;flex-direction:row!important;gap:7px}.actions .icon-action{width:40px;height:40px;min-width:40px;min-height:40px;flex-basis:40px!important}}
 </style></head><body>
 <header class="topbar"><div class="top-inner"><div><div class="eyebrow">Research desk / Daily intelligence</div><h1>Market Intelligence</h1><div class="meta"><span>Sunday, 6 December 2026</span><span>Research timestamp 13:22 IST</span><span>Asia/Kolkata</span><span>Market status: closed Sunday · Indian last referenced session 4 Dec 2026</span></div></div><div class="actions" aria-label="Report tools">
 <button class="icon-action" id="themeToggle" type="button" aria-label="Switch to light mode" title="Switch to light mode"><svg class="action-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg></button>
@@ -241,12 +249,3 @@ function downloadReport(){const md='# Daily Global Market, News-Impact & Equity 
 })();
 </script>
 </body></html>
-
-/* Compact icon-only report actions */
-.actions{display:flex;align-items:center;justify-content:flex-end;gap:9px;flex:0 0 auto;margin-left:auto}
-.actions .icon-action{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;border-radius:10px;background:var(--surface2);color:var(--text);border:1px solid var(--line);transition:background .15s ease,border-color .15s ease,transform .15s ease}
-.actions .icon-action:hover{background:var(--surface3);border-color:var(--accent)}
-.actions .icon-action:active{transform:translateY(1px)}
-.action-icon{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-@media(max-width:760px){.top-inner{flex-direction:row!important;align-items:flex-start!important;justify-content:space-between!important;flex-wrap:wrap!important}.top-inner>div:first-child{min-width:0;flex:1 1 100%}.actions{width:auto!important;flex:0 0 auto!important;margin:0 0 2px auto!important;gap:8px}.actions .icon-action{width:42px;height:42px;min-width:42px;min-height:42px;padding:0!important;flex:0 0 42px!important}}
-@media(max-width:390px){.actions{display:flex!important;flex-direction:row!important;gap:7px}.actions .icon-action{width:40px;height:40px;min-width:40px;min-height:40px;flex-basis:40px!important}}
