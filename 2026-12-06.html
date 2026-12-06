@@ -255,6 +255,47 @@ h1,.segment-head h2,.group-heading-text{
   h1,.segment-head h2,.group-heading-text{max-width:85%}
 }
 
+
+/* Desktop grid isolation: prevent report content from expanding into navigation */
+@media(min-width:761px){
+  .shell{
+    grid-template-columns:minmax(0,245px) minmax(0,1fr)!important;
+    align-items:start;
+  }
+  .shell>.sidebar{
+    width:100%;
+    min-width:0;
+  }
+  .shell>main{
+    display:block;
+    width:100%;
+    min-width:0!important;
+    max-width:100%;
+  }
+  .shell>main>.segment,
+  .shell>main>.overview,
+  .segment-body,
+  details.group,
+  details.group>.group-content{
+    min-width:0;
+    max-width:100%;
+  }
+  .table-wrap{
+    display:block;
+    box-sizing:border-box;
+    width:100%;
+    min-width:0;
+    max-width:100%;
+    overflow-x:auto!important;
+    overscroll-behavior-x:contain;
+  }
+  .table-wrap>table{
+    width:max-content;
+    min-width:100%;
+    max-width:none;
+  }
+}
+
 </style></head><body>
 <header class="topbar"><div class="top-inner"><div><div class="eyebrow">Daily intelligence</div><h1>Market Intelligence</h1><div class="meta"><span>Sunday, 6 December 2026</span><span>Research timestamp 13:22 IST</span><span>Asia/Kolkata</span><span>Market status: closed Sunday · Indian last referenced session 4 Dec 2026</span></div></div><div class="actions" aria-label="Report tools">
 <button class="icon-action" id="themeToggle" type="button" aria-label="Switch to light mode" title="Switch to light mode"><svg class="action-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg></button>
