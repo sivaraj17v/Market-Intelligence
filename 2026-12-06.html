@@ -169,6 +169,32 @@ button:hover{border-color:var(--subtle)}
 .action-icon{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:760px){.top-inner{flex-direction:row!important;align-items:flex-start!important;justify-content:space-between!important;flex-wrap:wrap!important}.top-inner>div:first-child{min-width:0;flex:1 1 100%}.actions{width:auto!important;flex:0 0 auto!important;margin:0 0 2px auto!important;gap:8px}.actions .icon-action{width:42px;height:42px;min-width:42px;min-height:42px;padding:0!important;flex:0 0 42px!important}}
 @media(max-width:390px){.actions{display:flex!important;flex-direction:row!important;gap:7px}.actions .icon-action{width:40px;height:40px;min-width:40px;min-height:40px;flex-basis:40px!important}}
+
+/* Consistent vertical rhythm between report callouts and metric cards */
+.group-content>.warn{
+ display:block;
+ box-sizing:border-box;
+ margin:0 0 14px!important;
+ padding:14px 16px!important;
+ line-height:1.65;
+}
+.group-content>.grid{
+ margin:14px 0 4px!important;
+ gap:11px!important;
+ align-items:stretch;
+}
+.group-content>.warn+.grid{margin-top:0!important}
+.group-content>.grid>.metric{
+ min-width:0;
+ box-sizing:border-box;
+ padding:12px 13px;
+ line-height:1.5;
+}
+@media(max-width:760px){
+ .group-content>.warn{margin-bottom:13px!important;padding:13px 14px!important}
+ .group-content>.grid{gap:9px!important}
+ .group-content>.grid>.metric{padding:11px 10px}
+}
 </style></head><body>
 <header class="topbar"><div class="top-inner"><div><div class="eyebrow">Research desk / Daily intelligence</div><h1>Market Intelligence</h1><div class="meta"><span>Sunday, 6 December 2026</span><span>Research timestamp 13:22 IST</span><span>Asia/Kolkata</span><span>Market status: closed Sunday · Indian last referenced session 4 Dec 2026</span></div></div><div class="actions" aria-label="Report tools">
 <button class="icon-action" id="themeToggle" type="button" aria-label="Switch to light mode" title="Switch to light mode"><svg class="action-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg></button>
