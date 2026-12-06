@@ -195,6 +195,39 @@ button:hover{border-color:var(--subtle)}
  .group-content>.grid{gap:9px!important}
  .group-content>.grid>.metric{padding:11px 10px}
 }
+
+/* Header hierarchy: keep utility icons in the top row, beside the title */
+@media(max-width:760px){
+ .top-inner{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) auto;
+  column-gap:14px!important;
+  row-gap:5px!important;
+  align-items:start!important;
+ }
+ .top-inner>div:first-child{display:contents!important}
+ .top-inner .eyebrow{grid-column:1;grid-row:1;align-self:center}
+ .top-inner h1{grid-column:1;grid-row:2;margin:5px 0 7px!important;min-width:0}
+ .top-inner .meta{grid-column:1/-1;grid-row:3;display:flex;gap:6px 14px;min-width:0}
+ .top-inner .actions{
+  grid-column:2;grid-row:1/span 2;
+  display:flex!important;align-self:start;justify-self:end;
+  width:auto!important;margin:0!important;padding-top:0!important;
+  gap:7px!important;flex-wrap:nowrap!important
+ }
+ .top-inner .actions .icon-action{
+  width:40px!important;height:40px!important;min-width:40px!important;
+  min-height:40px!important;flex:0 0 40px!important;border-radius:10px!important
+ }
+}
+@media(max-width:560px){
+ .top-inner{column-gap:10px!important;row-gap:4px!important}
+ .top-inner .eyebrow{grid-column:1;grid-row:1}
+ .top-inner .actions{grid-column:2;grid-row:1;gap:6px!important}
+ .top-inner h1{grid-column:1/-1;grid-row:2;font-size:clamp(25px,7vw,30px)!important;margin:7px 0!important}
+ .top-inner .meta{grid-column:1/-1;grid-row:3}
+ .top-inner .actions .icon-action{width:38px!important;height:38px!important;min-width:38px!important;min-height:38px!important;flex-basis:38px!important}
+}
 </style></head><body>
 <header class="topbar"><div class="top-inner"><div><div class="eyebrow">Research desk / Daily intelligence</div><h1>Market Intelligence</h1><div class="meta"><span>Sunday, 6 December 2026</span><span>Research timestamp 13:22 IST</span><span>Asia/Kolkata</span><span>Market status: closed Sunday · Indian last referenced session 4 Dec 2026</span></div></div><div class="actions" aria-label="Report tools">
 <button class="icon-action" id="themeToggle" type="button" aria-label="Switch to light mode" title="Switch to light mode"><svg class="action-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg></button>
