@@ -31,6 +31,23 @@ h1,.segment-head h2,.group-heading-text{
   h1,.segment-head h2,.group-heading-text{max-width:85%}
 }
 
+
+/* Responsive report title: long date/time headings scale down to fit */
+.topbar h1{
+  font-size:clamp(20px,2.15vw,29px);
+  line-height:1.18;
+  letter-spacing:-.035em;
+  max-width:100%;
+  overflow-wrap:anywhere;
+  text-wrap:balance;
+}
+@media(max-width:760px){
+  .topbar h1{font-size:clamp(18px,4.6vw,23px);line-height:1.22;letter-spacing:-.025em}
+}
+@media(max-width:390px){
+  .topbar h1{font-size:clamp(17px,4.4vw,19px);line-height:1.25}
+}
+
 </style>
 </head>
 <body>
