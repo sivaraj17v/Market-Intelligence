@@ -155,10 +155,11 @@ button:hover{border-color:var(--subtle)}
 @media print{.mobile-menu-trigger,.nav-backdrop,.sidebar,.actions{display:none!important}body{background:#fff;color:#111}.shell{display:block;padding:0 10mm}.segment,.overview{background:#fff;border-color:#bbb;break-inside:avoid}.group{break-inside:avoid}p,li{color:#222}.table-wrap{overflow:visible}.table-wrap table{min-width:0}}
 
 
-/* Icon-only floating mobile navigation control */
+/* Floating mobile navigation: right aligned and matched to the active theme */
 @media(max-width:760px){
- .mobile-menu-trigger{display:inline-flex!important;position:fixed!important;z-index:80!important;left:13px!important;right:auto!important;top:auto!important;bottom:calc(14px + env(safe-area-inset-bottom))!important;width:48px!important;height:48px!important;min-height:48px!important;padding:0!important;align-items:center!important;justify-content:center!important;gap:0!important;border-radius:999px!important;background:var(--text)!important;color:var(--bg)!important;border:1px solid var(--text)!important;box-shadow:var(--shadow)!important}
- .mobile-menu-trigger .menu-glyph{font-size:21px;line-height:1}
+ .mobile-menu-trigger{display:inline-flex!important;position:fixed!important;z-index:80!important;left:auto!important;right:16px!important;top:auto!important;bottom:calc(16px + env(safe-area-inset-bottom))!important;width:50px!important;height:50px!important;min-height:50px!important;padding:0!important;align-items:center!important;justify-content:center!important;gap:0!important;border-radius:50%!important;background:var(--surface2)!important;color:var(--text)!important;border:1px solid var(--line)!important;box-shadow:0 5px 18px #0003,0 1px 3px #0002!important}
+ .mobile-menu-trigger:hover{background:var(--surface3)!important;border-color:var(--accent)!important}
+ .mobile-menu-trigger .menu-glyph{font-size:21px;line-height:1;color:var(--text)}
 }
 /* Compact icon-only report actions */
 .actions{display:flex;align-items:center;justify-content:flex-end;gap:9px;flex:0 0 auto;margin-left:auto}
