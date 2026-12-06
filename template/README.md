@@ -43,6 +43,17 @@ The HTML dashboard displays all 10 main segments. Detailed sub-sections are grou
 - Do not assume account size, leverage or lot quantity. Include costs, slippage and gap risk in risk discussion.
 - No email workflow or email notifications are part of this project.
 
+## Images, news links and responsive reading
+
+- Use an image only when it is directly relevant to the reported company, asset, event or source story. Prefer official company, exchange, regulator, government or reputable publisher imagery.
+- Never use an unrelated stock photo, fabricated chart, generated logo, or image that implies an event happened when it has not been verified.
+- Every editorial image should have meaningful alt text, a visible caption, source/credit and a clickable original/source link where licensing and source terms permit.
+- Use responsive 16:9 image cards on desktop and a single-column stack on mobile. Images must scale to the viewport without cropping essential content.
+- Link each news headline to the original article or official filing. Show publisher/source and publication date near the headline; avoid vague “click here” links.
+- Keep article/source links distinct from image links. Do not hide critical facts or caveats behind images.
+- For unavailable or unverified imagery, omit the image rather than inserting a decorative placeholder.
+- Tables must scroll horizontally on narrow screens; paragraphs should remain readable without horizontal scrolling. Maintain comfortable line-height, spacing, keyboard focus and tap targets.
+
 ## Visual system
 
 The HTML uses a Geist-inspired interface direction: high-contrast neutral surfaces, restrained accent colours, compact readable typography, fine borders, consistent spacing and a dark default theme with a light-mode switch. This is an independent visual implementation inspired by the public [Vercel Geist design system](https://vercel.com/geist/introduction), not an official Vercel-branded interface.
