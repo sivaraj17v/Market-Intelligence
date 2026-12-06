@@ -18,6 +18,19 @@
 @media(max-width:390px){.metrics{grid-template-columns:1fr 1fr}.metric strong{font-size:14px}.tag{display:none}.segment-no{font-size:10px}.actions{display:grid;grid-template-columns:1fr 1fr}.actions button{padding:8px 7px;font-size:12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 @media print{ :root{color-scheme:light;--page:#fff;--panel:#fff;--panel-2:#f3f3f3;--line:#ccc;--ink:#111;--muted:#333;--quiet:#555}body{background:#fff;color:#111;font-size:10pt}.topbar{background:#fff}.shell{display:block;padding:0 10mm}.sidebar,.mobile-menu-trigger,.nav-backdrop,.actions,.tools{display:none!important}.overview,.segment{break-inside:avoid;border-color:#bbb;background:#fff}.segment{margin:8px 0}.group{break-inside:avoid}a{color:#111;text-decoration:underline}footer{padding:8mm 10mm}.table-wrap{overflow:visible}table{min-width:0;font-size:8pt}th,td{padding:5px}}
+
+/* Clean heading measure: reserve breathing room without shifting adjacent controls */
+h1,.segment-head h2,.group-heading-text{
+  max-width:85%;
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+.group-heading-text{flex:0 1 85%}
+.impact-meter{margin-left:auto;flex:0 0 auto}
+@media(max-width:560px){
+  h1,.segment-head h2,.group-heading-text{max-width:85%}
+}
+
 </style>
 </head>
 <body>
