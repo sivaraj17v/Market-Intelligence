@@ -2,7 +2,7 @@
 
 **Report date:** {{REPORT_DATE}}  
 **Research timestamp:** {{RESEARCH_TIMESTAMP_IST}} (Asia/Kolkata)  
-**Market status:** {{MARKET_STATUS}} · **Template version:** 2.0  
+**Market status:** {{MARKET_STATUS}} · **Template version:** 3.0  
 **Data quality:** {{DATA_QUALITY_SUMMARY}}
 
 > **Critical data note:** {{MOST_IMPORTANT_DATA_LIMITATION_OR_WARNING}}
@@ -330,3 +330,55 @@ Keep original forecasts unchanged; log revisions separately. Separate resolved f
 **Sources and methodology:** {{SOURCE_LIST_AND_METHOD_NOTES}}  
 **Unavailable / delayed / unverified data:** {{DATA_LIMITATIONS}}  
 **Research discipline:** Distinguish verified facts, official claims, consensus, analyst interpretation and speculation. Attach citations to material claims. State venue, contract, expiry, unit and timestamp for market data. Never fabricate missing values.
+
+
+---
+
+## Plain-English writing and full-detail standard
+
+Write for a curious reader who understands everyday business news but may not know specialist market terms. Keep the analysis detailed; make the language simple.
+
+### How to explain every important development
+
+For each major news item or data release, cover as many of these points as the evidence supports:
+
+1. **What happened?** State the event and date in one clear sentence.
+2. **What was expected?** Compare the result with the prior reading, market expectation or official guidance. If no reliable comparison exists, say so.
+3. **Why does it matter?** Explain the business or economic reason in plain English.
+4. **What could move?** Name the affected markets, sectors and listed companies. Explain the link rather than only listing tickers.
+5. **When could the effect appear?** Separate immediate market reaction from effects that may take weeks or months.
+6. **What could change the view?** Give the next data point, event, price condition or company update that would confirm or weaken the analysis.
+7. **How sure are we?** State confidence and explain important gaps in the evidence.
+
+### Detail expected for each market or instrument
+
+- **Price and contract:** latest verified price, absolute and percentage change, exchange, instrument/contract, expiry where relevant, unit, currency and timestamp.
+- **Fundamentals:** supply and demand, inventory, production, consumption, imports/exports, margins or other drivers that matter to that market.
+- **Macro links:** interest rates, inflation, currencies, bond yields, liquidity and cross-asset relationships. Explain when a relationship is weak or has broken down.
+- **Technical view:** timeframe, trend, key support/resistance, moving averages, RSI/MACD/ATR and volume only when calculated from reliable price history. Include the data period and timestamp.
+- **Derivatives:** futures price and open interest, change in OI, option-chain expiry, strike, call/put OI, PCR method, max pain method and participant positioning where available. Never treat missing data as zero.
+- **Scenarios:** bullish, base and bearish cases; the evidence behind each; conditions that would invalidate each case. Do not invent probabilities.
+- **Trade plan:** setup trigger, entry zone, stop, targets, reward/risk, lot value, maximum rupee risk and position-sizing method. If the evidence is incomplete, clearly say **NO TRADE / WAIT**.
+
+### Company and stock news
+
+For each material company item, provide the company name and exchange ticker, event date, original source link, what changed, likely financial effect (revenue, costs, margins, debt, cash flow or risk), likely time horizon, possible offsets, what is already priced in if evidence exists, and the next item to monitor. Separate a company's business impact from the possible share-price reaction. Do not label a stock positive or negative without explaining the reason.
+
+### Simple language rules
+
+- Explain an abbreviation the first time it appears, for example, “open interest (OI), the number of outstanding derivative contracts”.
+- Prefer short sentences and familiar words. Define specialist terms in a short note.
+- Use a small comparison table when it makes differences easier to see, followed by a plain-English explanation.
+- Avoid unexplained jargon, dramatic headlines, vague phrases such as “strong momentum”, and unsupported certainty.
+- Keep important caveats next to the claim they qualify, not buried at the end.
+- Use clear dates and times in **Asia/Kolkata (IST)**. If a source reports another timezone, show both when useful.
+- Link to the original exchange, regulator, central bank, company filing or data provider first. Add reputable news coverage for context.
+- Use images only when they add real information. Every image must have a relevant caption, source/credit and descriptive alternative text. Never use an image as a substitute for a source link.
+
+### Data quality labels
+
+Use these labels consistently: **Verified** (primary or well-supported source), **Secondary** (reputable reporting or data vendor), **Indicative** (not an official close or executable quote), **Delayed**, **Unverified**, and **Unavailable**. Explain conflicts between sources. Never fill a blank with a guess.
+
+### Report completeness check
+
+Before publishing, check that all ten segments and the source/methodology section are present; all important claims have links; tables identify units and timestamps; market prices match the stated contract; news is dated; all forecasts have horizons and invalidation conditions; unavailable information is labelled; and the Markdown and HTML versions agree.
