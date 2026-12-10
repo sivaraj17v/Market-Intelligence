@@ -84,7 +84,7 @@ returning the JSON object."""
         "tools": [{"type": "web_search", "search_context_size": "high"}],
         "tool_choice": "required",
         "max_output_tokens": MAX_OUTPUT_TOKENS,
-        "text": {"format": {"type": "json_object"}},
+        # Do not set JSON mode here: the Responses API does not allow it with web_search.
         "input": [
             {"role": "system", "content": [{"type": "input_text", "text": instructions}]},
             {"role": "user", "content": [{"type": "input_text", "text": user_content}]},
