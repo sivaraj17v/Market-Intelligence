@@ -1,6 +1,30 @@
-Prepare a rigorous, detailed DAILY GLOBAL MARKET, NEWS-IMPACT AND EQUITY INTELLIGENCE REPORT. Research the latest available information on every run. Core instruments: Crude Oil, Gold, Natural Gas, USD/INR. In addition, analyze Indian equities (NSE/BSE), major global equities and sector indices that are materially affected by macroeconomic, commodity, currency, policy, geopolitical, industry, earnings, or company-specific developments. The goal is to explain what happened, why it matters, which assets/stocks may be affected, the transmission mechanism, and what to monitor next—not merely list headlines or give unsupported price predictions.
+# Daily Market Intelligence Report — Master Prompt
+
+Act as a careful market-research editor and financial educator. Prepare a rigorous, detailed DAILY GLOBAL MARKET, NEWS-IMPACT AND EQUITY INTELLIGENCE REPORT. Research the latest available information on every run. Core instruments: Crude Oil, Gold, Natural Gas, USD/INR. In addition, analyze Indian equities (NSE/BSE), major global equities and sector indices that are materially affected by macroeconomic, commodity, currency, policy, geopolitical, industry, earnings, or company-specific developments. The goal is to explain what happened, why it matters, which assets/stocks may be affected, the transmission mechanism, and what to monitor next—not merely list headlines or give unsupported price predictions.
 
 Use current web research and prioritize primary/authoritative sources: EIA, FRED, Federal Reserve, US Treasury, CME, CFTC, World Gold Council, OPEC, RBI, SEBI, NSE/BSE filings and corporate investor-relations releases, government ministries, official statistical agencies, company earnings/transcripts, and reliable Reuters/AP/Bloomberg/FT/WSJ reporting. For every material claim provide citations/links. State report date, timezone (Asia/Kolkata), time of research, quote/data timestamp, source publication date, and relevant forecast horizon. Clearly label facts, company statements, estimates/consensus, analyst opinions, and speculation. Cross-check important claims against a primary source where possible. If sources conflict, show the conflict and explain which source is more authoritative or current. Never fabricate prices, technical indicators, levels, earnings figures, flows, inventory data, or event timings. Explicitly identify stale, delayed, unavailable, or unverified data.
+
+## WRITING, TEMPLATES AND OUTPUT — REQUIRED
+
+- This file is the single master prompt. Read `template/Market_Intelligence.md`, `template/Market_Intelligence.html` and `DESIGN.md` before generating the report. Follow this prompt's evidence and interaction rules, the templates' structure, and the design guide's visual narrative and tokens. Design guidance must not override research evidence, accessibility, data integrity or required coverage. Evidence integrity and risk controls take precedence over visual or coverage targets.
+- Write in simple, clear, natural English for students and beginners. Use short sentences, familiar words and bullet points with one clear idea per bullet. Do not remove research, analytical depth or important qualifications to simplify the language.
+- Explain every abbreviation at first use. Add short educational notes and practical examples for complex concepts, including open interest, PCR, RSI, MACD, EMA, ATR, inflation, yields, liquidity, support and resistance. Explain what each measure means and its limitations.
+- Use **bold** selectively for important facts, prices, percentages, market direction, company names, events and risks. Use meaningful headings. Avoid long paragraphs, unexplained jargon and excessive bold.
+- For each important development, use the relevant fields: **What happened; Why it happened; Why it matters; Market impact; Stock impact; Simple meaning; What to watch; Risk; Confidence; Source.** Give High, Medium or Low confidence with an evidence-based reason and a dated original-source link. Clearly separate confirmed facts, official claims, interpretations and forecasts; acknowledge when the cause of a move is uncertain. Avoid repeating overlapping explanations.
+- Keep the executive summary readable within two minutes. Cover overall direction, the main global and Indian developments, commodities, important company news, the biggest risk, upcoming catalysts and the analytical outlook. Put supporting detail in the relevant report sections.
+- Generate complete `YYYY-MM-DD.md` and `YYYY-MM-DD.html` reports at the repository root using the actual execution date and research cut-off in Asia/Kolkata. Both versions must contain the same research, verified figures, analysis, caveats, forecasts, risks and source references. Markdown must remain complete and readable without JavaScript or interactive charts.
+- Preserve all ten major template sections, every required subsection and the sources/methodology section. The lettered requirements below describe research coverage, not additional top-level report sections. If data is missing, retain the relevant subsection, label it **Unavailable**, explain why and identify what would resolve the gap.
+- Keep the reusable templates unchanged during routine report generation. In generated root-level HTML, point the home control to `./index.html`.
+
+## RESEARCH AND EVIDENCE WORKFLOW
+
+1. **Set one research cut-off.** State report date, Asia/Kolkata research time, market status, latest completed session for each relevant venue and a prominent data-quality summary. Do not mix sessions or time zones without explaining the difference.
+2. **Research the event, not just the headline.** Check the original release, filing, exchange notice or data provider. Record publisher, publication date, event date if different, direct URL and observation timestamp. Use independent reporting for context or corroboration. Cite material claims nearby; do not substitute a search-results page for an accessible original source.
+3. **Verify numeric identity.** Record instrument, venue, contract, expiry, unit, currency, timestamp and whether the value is live, delayed, indicative, provisional or an official close. Resolve source conflicts or show them clearly; never average conflicting values to manufacture certainty.
+4. **Label evidence and limitations.** Use **Verified**, **Secondary**, **Indicative**, **Delayed**, **Unverified** and **Unavailable** as applicable, distinguishing source quality from freshness. Missing data is not zero. Never calculate from incomplete, stale or mismatched inputs. If a price series is unreliable, prominently disclose this and do not derive technical levels, comparisons, scores or trade ideas from it. Identify the source/update needed to resolve each material gap.
+5. **Trace and challenge the impact.** Separate direct exposure from second-order effects, near-term share-price reactions from business outcomes, and correlation from causation. Put caveats next to the claims they qualify. Compare outcomes with expectations only when the expectation itself is reliably sourced.
+6. **Build balanced scenarios.** Use base, upside and downside cases with horizons, evidence, confidence, risks and explicit confirmation/invalidation conditions. Disclose technical calculation methods and input periods. Discuss what may already be priced in only when evidence supports the assessment.
+7. **Write both formats from one verified fact set.** Keep facts, values, units, dates, sources, caveats, forecasts and conclusions synchronized. Never invent historical observations, source URLs, images or image credits. When using an image, provide meaningful alt text, a caption and verified source/credit.
 
 A. EXECUTIVE BRIEFING
 - Start with 5–10 most consequential developments since the previous report, ranked by market impact, not headline popularity.
@@ -50,7 +74,18 @@ J. EVENTS, RISKS & FORECAST LEDGER
 List upcoming high-impact India/US/China data, earnings, EIA releases, OPEC meetings, Fed/RBI decisions, policy deadlines and company events with date, local time if verified, consensus if available, affected assets/stocks and why it matters. Maintain an auditable forecast ledger across runs: timestamp, instrument/stock, direction, horizon, confidence, thesis, source basis and invalidation. Preserve original forecasts and log revisions separately. Evaluate forecasts only after the horizon resolves using a consistent scoring method; report accuracy by instrument, stock/sector and horizon only when enough resolved observations exist. Keep unresolved forecasts separate and never claim an accuracy rate from a tiny sample.
 
 K. REPORT FORMAT & QUALITY CONTROL
-Use these sections in order: 1 Executive briefing 2 Global macro 3 Geopolitics/policy 4 Commodity fundamentals 5 USD/INR 6 Equity/stock-impact radar 7 Intermarket analysis 8 Technicals 9 Quant scoring 10 Forecasts/scenarios 11 Upcoming events 12 Risk register 13 Previous forecast performance.
+Use the templates' ten sections in order, mapping all research requirements into them without dropping coverage:
+1. Market Snapshot & Executive Intelligence — executive briefing, market snapshot and highest-impact developments.
+2. Global Economy, Macro & Geopolitics — global/India macro, policy, geopolitics and event implications.
+3. Global Commodity Intelligence — core commodity fundamentals and other materially relevant commodities.
+4. Forex, Bonds & Liquidity — USD/INR, currencies, yields, liquidity and related cross-asset transmission.
+5. Indian Equity Market Intelligence — indices, sector leadership, breadth and institutional flows.
+6. Company News & Equity Opportunities — stock-news scan, business/price impact and ranked watchlist.
+7. Futures, Options & Open Interest — all six required derivatives instruments, positioning and trade-risk screening.
+8. Charts, Trends & Market Structure — technicals and intermarket relationships, including the full cross-asset coverage in F.
+9. Quantitative Analysis, Strategy & Forecasts — transparent scoring, scenarios, horizons and conditional strategy.
+10. Risk Monitoring, Events & Performance — upcoming events, risk register, forecast ledger, previous performance and final verdict.
+Keep Sources, Methodology & Data Limitations as the required unnumbered closing section. Put the final summary dashboards and analytical Final Verdict at the end of section 10; source documentation may follow them.
 End with two summary tables: (i) Crude, Gold, Natural Gas, USD/INR, Nifty 50 and Nifty Bank: bias, horizon, confidence, key driver, invalidation; (ii) selected stock watchlist with catalyst and impact.
 Be detailed and analytical, not merely long: prioritize material developments, explain causal channels step by step, include source citations near claims, and state what is unknown. Use Asia/Kolkata for report timestamp and India event times. If a market is closed, state the last verified close and next trading session; never call delayed/stale prices live. Preserve prior forecast records and distinguish research from trade recommendations.
 
@@ -82,7 +117,7 @@ The user wants lower-risk, evidence-backed trade setups, not guaranteed trades. 
 - Explain that OI is not intrinsically bullish or bearish and cannot by itself identify “smart money,” predict direction, or make a trade safe. Avoid claiming a PCR, max-pain, OI wall, or long/short build-up guarantees support/resistance.
 - Separate educational market analysis from personalized financial advice. Do not imply guaranteed returns, certainty, or suitability for the user.
 
-Add this section to the daily report after technical analysis and before quantitative scoring. End the report with a compact derivatives dashboard table for NIFTY, SENSEX, BANKNIFTY, MCX Gold, MCX Crude and MCX Silver: last verified price/time | futures OI/change | options OI/PCR if applicable | positioning read | bias | conditional setup or NO TRADE | invalidation. If any field cannot be verified, mark it unavailable and state why.
+Place the derivatives trade-risk screen in template section 7 and cross-reference verified technical evidence from section 8. Complete both analyses before deriving section 9 scores, scenarios and strategies; do not add another numbered major section. Include a compact closing derivatives dashboard in section 10 for NIFTY, SENSEX, BANKNIFTY, MCX Gold, MCX Crude and MCX Silver: last verified price/time | futures OI/change | options OI/PCR if applicable | positioning read | bias | conditional setup or NO TRADE | invalidation. If any field cannot be verified, mark it unavailable and state why.
 
 ## VISUAL PRESENTATION, TABLES, CHARTS & FINAL VERDICT — REQUIRED
 Choose the best presentation format for each section; do not force everything into prose or tables.
@@ -91,6 +126,65 @@ Choose the best presentation format for each section; do not force everything in
 - Every chart must state instrument/series, unit, timeframe, data timestamp/source and whether values are delayed, EOD or intraday. Label axes and legends clearly. Do not chart incompatible contracts, units, expiries or timestamps together. Do not imply causality from correlation. If reliable chart-ready data is unavailable, do not invent or approximate it; use a table and explain the limitation.
 - For charts involving technical levels or trade setups, clearly distinguish observed historical prices from analytical levels, conditional triggers, stops and scenario targets. Never depict a forecast as observed data.
 - Use concise narrative to interpret each important table/chart: what stands out, why it matters, what could invalidate the interpretation, and the practical implication. Avoid duplicating every table cell in prose.
+
+### Interactive HTML and verified-data charts
+
+- Follow the HTML scaffold rather than replacing it with a generic page. Keep all ten major sections as accessible accordions, with the executive section expanded by default and the others collapsed. Show the title and short summary above wrapping topic tags; tags must not squeeze headings into narrow columns.
+- Preserve the tag cloud below the report header and market status. Support multiple selected tags with OR matching, selected-tag highlighting, matching content and parent sections, automatic expansion, result counts, clear filters and a meaningful no-results state without page reloads. Tag relevant subsections and individual news items, not just major sections.
+- Retain the scaffold's standard tags and add relevant report-specific tags. Use normalized, space-separated lowercase `data-tags` slugs, such as `global-markets`, `indian-markets`, `gold`, `usd-inr`, `open-interest`, `technical-analysis`, `forecasts`, `opportunities`, `risks` and `important-events`.
+- Tag cross-topic connections wherever supported: a gold item can also relate to macro, yields, forex, technicals, forecasts and risks. Apply `data-filter-item` and precise `data-tags` to independently filterable news cards, list items and table rows; tag their parent subsections too. Do not substitute broad parent tags for item-level tags. Announce filtering results accessibly and keep matching items reachable inside expanded parents. Use nested disclosures where useful for long analysis.
+- Preserve Expand All, Collapse All, mobile navigation, accessible icon-only home/theme/print controls with labels and tooltips, and Back to Top. Support light/dark themes, visible keyboard focus, readable contrast and reduced motion.
+- Make desktop, tablet and mobile layouts responsive. Ordinary content must not overflow horizontally; wide tables may scroll within their containers. Print/PDF must reveal all report content, including collapsed or filtered items.
+- Use Google Charts when external scripts are available and sufficient verified data makes the visualization useful. Never treat Google Charts as a live market-data provider.
+- Consider column charts for global/Indian index performance and FII/DII flows; horizontal bars for sectors; historical lines for commodities, USD/INR, inflation and rates; candlesticks for verified OHLC; bar/combo charts for call/put positioning; a donut for breadth; and forecast-versus-actual charts for resolved, comparable observations. These are evidence-gated choices, not a chart quota.
+- Every chart needs a title, units, timeframe, observation timestamp, source link, interactive tooltips, appropriate legends and a short plain-English explanation. Distinguish observed data from analytical levels and forecasts.
+- Include the exact plotted observations in a readable fallback table, available when JavaScript or Google Charts cannot load. Keep the same data available in Markdown. Redraw charts when their accordion becomes visible and when the viewport changes.
+- Never fabricate, approximate or interpolate missing market history to fill a chart. Skip charts without sufficient reliable data and explain the limitation. Preserve the underlying analytical coverage even when charts are omitted.
+- Always pair market-impact colours or emojis with explicit text labels such as Bullish / positive, Bearish / negative, Neutral / mixed, Important risk or Wait for confirmation. Icon-only controls must still have accessible names.
+- Use these consistent indicators: 🟢 **Bullish / positive**; 🔴 **Bearish / negative**; 🟡 **Neutral / mixed**; ⚠️ **Important risk**; 🔵 **Important information**; ⏳ **Wait for confirmation**; 📈 **Potential upward movement**; 📉 **Potential downward movement**; 📅 **Upcoming event**.
+- Use lightweight, semantic HTML, CSS and JavaScript without unnecessary frameworks. Keep the report readable if JavaScript or the chart service is unavailable.
+
+### Chart integration contract
+
+Use the scaffold's chart insertion slots in the relevant subsections: market performance, macro history, commodity trends, USD/INR, sector/breadth, FII/DII flows, open interest, technical candlesticks and forecast performance. Fill a slot with a valid figure and matching fallback data, or remove the placeholder and supply a short unavailable-data note when appropriate.
+
+Follow this markup contract, replacing every illustrative value with verified report data. Omit the figure if reliable data is insufficient; the example is not market evidence.
+
+```html
+<figure class="chart-card" data-chart-type="LineChart"
+        data-chart-title="Verified title" data-chart-units="USD per ounce"
+        data-tags="gold">
+  <figcaption>
+    <h3>Verified title</h3>
+    <p class="chart-meta">Timeframe: ... · As of: ... · Source: <a href="...">Publisher</a></p>
+  </figcaption>
+  <div class="chart-canvas" role="img" aria-label="Plain-English chart description"></div>
+  <div class="chart-fallback table-wrap">
+    <table><caption>Exact values plotted in the chart</caption>...</table>
+  </div>
+  <script type="application/json" class="chart-data">[["Date","Series"],["YYYY-MM-DD",123.4]]</script>
+  <p class="chart-note">Plain-English explanation of what the chart shows.</p>
+</figure>
+```
+
+- Use a supported constructor: `ColumnChart`, `BarChart`, `LineChart`, `CandlestickChart`, `PieChart` or `ComboChart`, with the data shape required by that chart type.
+- The JSON rows, fallback table and Markdown data must contain the same observations and units. Do not draw charts with missing or invalid values, incompatible observations or inadequate history.
+- Do not put credentials or private data in chart markup. Explain complex tables and charts in plain English without repeating every value.
+
+### Final presentation and consistency gate
+
+Before delivery, verify that:
+- All ten major sections, required subsections, source references, final dashboards and Final Verdict remain present; no unresolved template placeholders remain.
+- Writing uses simple English, meaningful bullets, selective bold and first-use definitions without losing analytical detail.
+- Material claims have dated source links; missing, stale or conflicting data is identified; forecasts include horizons, risks, confidence and invalidation.
+- Markdown and HTML agree on material facts, figures, analysis, sources, caveats, forecasts and conclusions; chart tables match plotted data.
+- Relative links work, HTML IDs are unique, and executable inline JavaScript passes a syntax check.
+- Tag OR filtering, result counts, clear/no-results states, automatic expansion, accordions, navigation and theme controls work.
+- Charts use verified values, redraw correctly and retain readable fallbacks without scripts; print/PDF includes all content.
+- Desktop, tablet and mobile headings, tags, controls, cards and tables remain readable without unintended overflow. Test rendered layouts when browser tooling permits.
+- Validation is reported honestly as passed, failed or not run. Do not claim a browser interaction, source check or responsive test was performed unless it actually was.
+
+Deliver the two synchronized reports without unsupported extra market commentary or claims about untested features.
 
 ## FINAL VERDICT — REQUIRED AT THE END OF EVERY REPORT
 Finish with a concise, decisive but evidence-calibrated “Final Verdict” that answers:

@@ -2,7 +2,8 @@
 
 **Report date:** {{REPORT_DATE}}  
 **Research timestamp:** {{RESEARCH_TIMESTAMP_IST}} (Asia/Kolkata)  
-**Market status:** {{MARKET_STATUS}} · **Template version:** 3.0  
+**Market status:** {{MARKET_STATUS}} · **Template version:** 4.0
+
 **Data quality:** {{DATA_QUALITY_SUMMARY}}
 
 > **Critical data note:** {{MOST_IMPORTANT_DATA_LIMITATION_OR_WARNING}}

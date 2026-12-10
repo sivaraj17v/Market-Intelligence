@@ -1,1 +1,280 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Market Intelligence Archive</title><style>body{font:16px/1.6 system-ui;background:#0b1220;color:#e8eef7;max-width:900px;margin:50px auto;padding:20px}a{color:#69b7ff}.card{padding:18px;border:1px solid #2a3b55;border-radius:10px;background:#121d30;margin:14px 0}small{color:#9fb0c7}</style></head><body><h1>Market Intelligence Archive</h1><p>Daily global market, news-impact and equity intelligence reports.</p><div class="card"><h2>8 December 2026</h2><small>Generated at 08:18 IST · Tuesday pre-market briefing</small><p><a href="./2026-12-08.html">Interactive HTML dashboard</a> · <a href="./2026-12-08.md">Markdown report</a></p></div><div class="card"><h2>7 December 2026</h2><small>Generated at 08:04 IST · Monday pre-market briefing</small><p><a href="./2026-12-07.html">Interactive HTML dashboard</a> · <a href="./2026-12-07.md">Markdown report</a></p></div><div class="card"><h2>6 December 2026</h2><small>Research timestamp 14:36 IST · Sunday market-closed snapshot</small><p><a href="./2026-12-06.html">Interactive HTML dashboard</a> · <a href="./2026-12-06.md">Markdown report</a></p></div></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Daily global and Indian market research reports with verified sources, clear analysis and risk notes.">
+  <meta name="theme-color" content="#f4f1e8">
+  <title>Market Intelligence — Report Archive</title>
+  <style>
+    :root{
+      color-scheme:light;
+      --page:#f4f1e8;
+      --panel:#fbfaf6;
+      --panel-subtle:#eeeae0;
+      --panel-raised:#e5dfd3;
+      --line:#d4ccbd;
+      --ink:#172c3c;
+      --muted:#485866;
+      --quiet:#5c6d79;
+      --accent:#0b6f69;
+      --positive:#1f754f;
+      --negative:#b5423a;
+      --caution:#825a16;
+      --info:#315f82;
+      --shadow:0 10px 28px #172c3c0d;
+      --font:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      --display:"Iowan Old Style","Palatino Linotype",Georgia,serif;
+      --mono:"SFMono-Regular",Menlo,Consolas,monospace;
+    }
+    :root[data-theme="dark"]{
+      color-scheme:dark;
+      --page:#101a23;
+      --panel:#172631;
+      --panel-subtle:#1d303c;
+      --panel-raised:#263b48;
+      --line:#354b57;
+      --ink:#f3f0e7;
+      --muted:#bec8c8;
+      --quiet:#92a2a7;
+      --accent:#72c3b4;
+      --positive:#78c99c;
+      --negative:#f18d83;
+      --caution:#e8bf73;
+      --info:#9cc7e7;
+      --shadow:0 10px 28px #0003;
+    }
+    *{box-sizing:border-box}
+    html{min-width:320px;scroll-behavior:smooth}
+    body{margin:0;background:var(--page);color:var(--ink);font:16px/1.6 var(--font);-webkit-font-smoothing:antialiased}
+    a{color:inherit}
+    button{font:inherit}
+    :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+    .skip-link{position:absolute;top:8px;left:8px;z-index:10;padding:10px 14px;border-radius:6px;background:var(--ink);color:var(--page);transform:translateY(-150%)}
+    .skip-link:focus{transform:translateY(0)}
+    .page-width{width:min(1120px,calc(100% - 48px));margin-inline:auto}
+    .site-header{border-bottom:1px solid var(--line);background:var(--panel)}
+    .header-inner{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:12px;min-width:0;text-decoration:none}
+    .brand-mark{display:grid;place-items:center;width:40px;height:40px;flex:0 0 auto;border-radius:8px;background:var(--ink);color:var(--page);font:600 12px/1 var(--mono);letter-spacing:.04em}
+    .brand-copy{display:grid;gap:1px}
+    .brand-name{font-weight:650;letter-spacing:-.02em}
+    .brand-caption{color:var(--quiet);font-size:12px}
+    .theme-toggle{min-height:40px;padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);font-size:13px;font-weight:600;cursor:pointer}
+    .theme-toggle:hover{border-color:var(--accent)}
+    main{padding-block:52px 72px}
+    .intro{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:32px}
+    .eyebrow,.section-kicker{margin:0;color:var(--accent);font:600 11px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+    h1{max-width:740px;margin:9px 0 10px;font:600 clamp(2.2rem,5vw,3.8rem)/1.08 var(--display);letter-spacing:-.04em}
+    .intro-copy{max-width:650px;margin:0;color:var(--muted);font-size:17px}
+    .archive-note{display:grid;gap:3px;flex:0 0 auto;padding:12px 15px;border-left:2px solid var(--accent);background:var(--panel-subtle)}
+    .archive-note strong{font:600 13px/1.4 var(--mono)}
+    .archive-note span{color:var(--quiet);font-size:12px}
+    .section-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 14px}
+    .section-heading h2{margin:0;font:600 22px/1.3 var(--display);letter-spacing:-.02em}
+    .section-heading p{margin:0;color:var(--quiet);font-size:12px}
+    .report-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .report-card{min-width:0;padding:22px;border:1px solid var(--line);border-radius:8px;background:var(--panel);box-shadow:var(--shadow)}
+    .report-card--featured{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(240px,.65fr);gap:24px;padding:26px;border-top:3px solid var(--accent)}
+    .card-main,.card-aside{min-width:0}
+    .card-topline{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:14px}
+    .badge{display:inline-flex;align-items:center;gap:6px;min-height:27px;padding:4px 9px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:11px;font-weight:600;line-height:1.3}
+    .badge--latest{border-color:color-mix(in srgb,var(--accent) 45%,var(--line));background:color-mix(in srgb,var(--accent) 9%,var(--panel));color:var(--accent)}
+    .badge--caution{border-color:color-mix(in srgb,var(--caution) 45%,var(--line));background:color-mix(in srgb,var(--caution) 9%,var(--panel));color:var(--caution)}
+    .badge--positive{border-color:color-mix(in srgb,var(--positive) 40%,var(--line));color:var(--positive)}
+    .report-card h3{margin:0;font:600 24px/1.2 var(--display);letter-spacing:-.025em}
+    .report-card--featured h3{font-size:clamp(25px,3vw,32px)}
+    .report-date{display:block;margin-top:7px;color:var(--quiet);font:12px/1.5 var(--mono)}
+    .card-summary{margin:14px 0 0;color:var(--muted);font-size:14px}
+    .card-facts{display:flex;flex-wrap:wrap;gap:8px 18px;margin:15px 0 0;padding:0;list-style:none}
+    .card-facts li{color:var(--quiet);font-size:12px}
+    .card-facts strong{color:var(--ink);font-weight:600}
+    .card-aside{align-self:stretch;padding:18px;border:1px solid var(--line);border-radius:6px;background:var(--panel-subtle)}
+    .card-aside h4{margin:12px 0 5px;font-size:13px}
+    .card-aside p{margin:0;color:var(--muted);font-size:13px}
+    .card-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
+    .action-link{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:9px 13px;border:1px solid var(--line);border-radius:6px;background:var(--panel);font-size:13px;font-weight:650;text-decoration:none;transition:background-color 120ms ease-out,border-color 120ms ease-out,color 120ms ease-out}
+    .action-link:hover{border-color:var(--accent)}
+    .action-link--primary{border-color:var(--accent);background:var(--accent);color:var(--page)}
+    .action-link--primary:hover{filter:brightness(.94)}
+    .card-divider{height:1px;margin:17px 0 14px;border:0;background:var(--line)}
+    .card-small-title{margin:0;color:var(--quiet);font:600 10px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+    .report-card:not(.report-card--featured){display:flex;flex-direction:column}
+    .report-card:not(.report-card--featured) .card-actions{margin-top:auto;padding-top:20px}
+    .site-footer{padding:18px 0 26px;border-top:1px solid var(--line);color:var(--quiet);font-size:12px}
+    .site-footer p{margin:0}
+    @media(max-width:760px){
+      .page-width{width:min(100% - 32px,560px)}
+      .header-inner{min-height:68px}
+      main{padding-block:36px 52px}
+      .intro{align-items:flex-start;flex-direction:column;margin-bottom:28px}
+      .intro-copy{font-size:15px}
+      .archive-note{width:100%}
+      .report-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+      .report-card--featured{grid-column:auto;grid-template-columns:minmax(0,1fr);gap:16px;padding:20px}
+      .report-card{padding:19px}
+      .card-aside{padding:15px}
+    }
+    @media(max-width:420px){
+      body{font-size:15px}
+      .page-width{width:calc(100% - 24px)}
+      .header-inner{gap:10px}
+      .brand-mark{width:36px;height:36px}
+      .brand-caption{font-size:11px}
+      .theme-toggle{min-height:38px;padding:7px 9px;font-size:12px}
+      main{padding-block:30px 42px}
+      h1{font-size:clamp(2rem,11vw,2.5rem)}
+      .section-heading{align-items:flex-start;flex-direction:column}
+      .report-card--featured,.report-card{padding:16px}
+      .card-actions{display:grid;grid-template-columns:minmax(0,1fr)}
+      .action-link{width:100%}
+    }
+    @media(prefers-reduced-motion:reduce){
+      *,*::before,*::after{scroll-behavior:auto!important;transition:none!important}
+    }
+    @media print{
+      :root{color-scheme:light;--page:#fff;--panel:#fff;--panel-subtle:#f2f2f2;--ink:#111;--muted:#333;--quiet:#555;--line:#ccc}
+      .theme-toggle{display:none}
+      .page-width{width:100%}
+      main{padding-block:20px}
+      .report-card{box-shadow:none;break-inside:avoid}
+      a{text-decoration:underline}
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to reports</a>
+  <header class="site-header">
+    <div class="page-width header-inner">
+      <a class="brand" href="./index.html" aria-label="Market Intelligence home">
+        <span class="brand-mark" aria-hidden="true">MI</span>
+        <span class="brand-copy">
+          <span class="brand-name">Market Intelligence</span>
+          <span class="brand-caption">Global markets · India · Daily research</span>
+        </span>
+      </a>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark theme">Use dark theme</button>
+    </div>
+  </header>
+
+  <main class="page-width" id="main">
+    <section aria-labelledby="archive-title">
+      <div class="intro">
+        <div>
+          <p class="eyebrow">Daily research archive</p>
+          <h1 id="archive-title">Market reports, made clear.</h1>
+          <p class="intro-copy">Read the latest global and Indian market brief, explore earlier reports, and choose the format that works for you.</p>
+        </div>
+        <div class="archive-note" aria-label="Archive summary">
+          <strong id="reportCount">3 REPORTS</strong>
+          <span>Newest first · HTML and Markdown</span>
+        </div>
+      </div>
+
+      <div class="section-heading">
+        <h2>Recent reports</h2>
+        <p>Each report includes its research cut-off and market status.</p>
+      </div>
+
+      <div class="report-grid">
+        <article class="report-card report-card--featured" aria-labelledby="report-2026-12-08">
+          <div class="card-main">
+            <div class="card-topline">
+              <span class="badge badge--latest">Latest report</span>
+              <span class="badge">Pre-market briefing</span>
+              <span class="badge badge--caution">Data discrepancy flagged</span>
+            </div>
+            <h3 id="report-2026-12-08">Tuesday, 8 December 2026</h3>
+            <time class="report-date" datetime="2026-12-08T08:18:00+05:30">Research cut-off · 08:18 IST</time>
+            <p class="card-summary">A cautious, event-sensitive briefing covering renewed US technology weakness, the Federal Reserve meeting, RBI liquidity operations and commodity moves.</p>
+            <ul class="card-facts">
+              <li><strong>India status:</strong> Pre-open</li>
+              <li><strong>Latest India session:</strong> 7 December</li>
+              <li><strong>Data quality:</strong> Mixed</li>
+            </ul>
+            <div class="card-actions">
+              <a class="action-link action-link--primary" href="./2026-12-08.html">Open interactive report <span aria-hidden="true">→</span></a>
+              <a class="action-link" href="./2026-12-08.md">Read Markdown</a>
+            </div>
+          </div>
+          <aside class="card-aside" aria-label="Important data note">
+            <span class="badge badge--caution">Important data note</span>
+            <h4>NIFTY 50 close is unresolved</h4>
+            <p>Secondary feeds disagree on the prior-session close. The report flags the conflict and avoids treating the value as verified or using it for technical and derivatives conclusions.</p>
+            <hr class="card-divider">
+            <p class="card-small-title">Key watch</p>
+            <p>RBI liquidity auction and Federal Reserve decision.</p>
+          </aside>
+        </article>
+
+        <article class="report-card" aria-labelledby="report-2026-12-07">
+          <div class="card-topline">
+            <span class="badge">Pre-open briefing</span>
+            <span class="badge badge--caution">Mixed signals</span>
+          </div>
+          <h3 id="report-2026-12-07">Monday, 7 December 2026</h3>
+          <time class="report-date" datetime="2026-12-07T08:04:00+05:30">Research cut-off · 08:04 IST</time>
+          <p class="card-summary">Friday’s Indian market closed higher, while weekend US technology weakness and mixed early indications made the expected open uncertain.</p>
+          <ul class="card-facts">
+            <li><strong>India status:</strong> Pre-open</li>
+            <li><strong>Latest India session:</strong> 4 December</li>
+            <li><strong>Focus:</strong> Global event risk</li>
+          </ul>
+          <div class="card-actions">
+            <a class="action-link action-link--primary" href="./2026-12-07.html">Open interactive report <span aria-hidden="true">→</span></a>
+            <a class="action-link" href="./2026-12-07.md">Read Markdown</a>
+          </div>
+        </article>
+
+        <article class="report-card" aria-labelledby="report-2026-12-06">
+          <div class="card-topline">
+            <span class="badge">Sunday snapshot</span>
+            <span class="badge badge--positive">Markets closed</span>
+          </div>
+          <h3 id="report-2026-12-06">Sunday, 6 December 2026</h3>
+          <time class="report-date" datetime="2026-12-06T14:36:00+05:30">Research cut-off · 14:36 IST</time>
+          <p class="card-summary">Reviews the RBI’s 50-basis-point rate increase, above-tolerance inflation, growth outlook and the data limits behind a no-trade stance.</p>
+          <ul class="card-facts">
+            <li><strong>India status:</strong> Market closed</li>
+            <li><strong>Policy repo:</strong> 6.00%</li>
+            <li><strong>Derivatives:</strong> No trade / wait</li>
+          </ul>
+          <div class="card-actions">
+            <a class="action-link action-link--primary" href="./2026-12-06.html">Open interactive report <span aria-hidden="true">→</span></a>
+            <a class="action-link" href="./2026-12-06.md">Read Markdown</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="page-width">
+      <p>Research and education only — not personalized investment advice. Market data can be delayed or incomplete; check each report’s sources and limitations.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function(){
+      const root=document.documentElement;
+      const button=document.getElementById('themeToggle');
+      const reportCount=document.querySelectorAll('.report-card').length;
+      document.getElementById('reportCount').textContent=reportCount+' '+(reportCount===1?'REPORT':'REPORTS');
+      const saved=window.localStorage.getItem('mi-archive-theme');
+      const prefersDark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+      root.dataset.theme=saved||(prefersDark?'dark':'light');
+      function updateButton(){
+        const dark=root.dataset.theme==='dark';
+        button.textContent=dark?'Use light theme':'Use dark theme';
+        button.setAttribute('aria-label',dark?'Switch to light theme':'Switch to dark theme');
+      }
+      updateButton();
+      button.addEventListener('click',function(){
+        root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';
+        window.localStorage.setItem('mi-archive-theme',root.dataset.theme);
+        updateButton();
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -48,14 +48,135 @@ h1,.segment-head h2,.group-heading-text{
   .topbar h1{font-size:clamp(17px,4.4vw,19px);line-height:1.25}
 }
 
+.tag-panel{max-width:1500px;margin:0 auto;padding:14px clamp(14px,2.5vw,36px) 0}
+.tag-panel-inner{padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius)}
+.tag-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+.tag-heading h2{font-size:14px}
+.tag-controls{display:flex;flex-wrap:wrap;gap:7px}
+.tag-button{min-height:34px;padding:6px 10px;border-radius:999px;font-size:12px}
+.tag-button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--page)}
+.filter-status{margin:10px 0 0;color:var(--muted);font-size:12px}
+.filter-status:empty{display:none}
+.segment{padding:0}
+.segment-head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:start;list-style:none;cursor:pointer}
+.segment-head::-webkit-details-marker{display:none}
+.segment-no{grid-column:1;grid-row:1;padding-top:5px}
+.segment-title{display:flex;flex-direction:column;gap:5px;grid-column:2;grid-row:1;overflow-wrap:anywhere}
+.segment-head h2{max-width:100%}
+.segment-summary{color:var(--muted);font-size:12px;font-weight:400;line-height:1.45}
+.segment-head>.tag,.segment-tags{grid-column:2;grid-row:2;justify-self:start}
+.segment-tags{display:flex;flex-wrap:wrap;gap:5px;min-width:0}
+.segment-tags .tag{font-size:9px;padding:3px 7px}
+.segment-chevron{grid-column:3;grid-row:1;color:var(--quiet);transition:transform .18s}
+.segment[open]>.segment-head .segment-chevron{transform:rotate(180deg)}
+.segment[hidden],.group[hidden],[data-filter-item][hidden]{display:none!important}
+.empty-state{padding:18px;border:1px dashed var(--line);border-radius:8px;color:var(--muted);text-align:center}
+.chart-card{margin:16px 0;padding:14px;background:var(--panel-2);border:1px solid var(--line);border-radius:9px}
+.chart-card h3{margin:0 0 5px}
+.chart-meta,.chart-note{color:var(--muted);font-size:12px}
+.chart-canvas{width:100%;min-height:260px}
+.chart-fallback{margin-top:12px}
+.chart-card[data-chart-ready="true"] .chart-fallback{display:none}
+.back-to-top{position:fixed;right:18px;bottom:18px;z-index:50;min-height:38px;padding:7px 10px;border-radius:999px;font-size:12px;box-shadow:var(--shadow);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity 120ms ease-out,transform 120ms ease-out,visibility 120ms}
+.back-to-top.is-visible{opacity:1;visibility:visible;transform:translateY(0)}
+@media(max-width:760px){.tag-heading{align-items:flex-start;flex-direction:column}.tag-panel{padding:10px 11px 0}.chart-canvas{min-height:230px}.back-to-top{bottom:calc(72px + env(safe-area-inset-bottom))}}
+@media print{.tag-panel,.back-to-top,.segment-chevron{display:none!important}.segment[hidden],.group[hidden]{display:block!important}.group-content [data-filter-item][hidden]{display:revert!important}.segment:not([open])>.segment-body{display:block!important}.segment{break-inside:auto}.segment-head{border-bottom:1px solid var(--line)}.chart-fallback{display:block!important}}
+
+/* Market Intelligence Folio: warm editorial surfaces, cool data ink, restrained teal. */
+:root{
+  --page:#101a23;--panel:#172631;--panel-2:#1d303c;--panel-3:#263b48;
+  --line:#354b57;--ink:#f3f0e7;--muted:#bec8c8;--quiet:#92a2a7;
+  --accent:#72c3b4;--positive:#78c99c;--negative:#f18d83;
+  --caution:#e8bf73;--info:#9cc7e7;--radius:8px;
+  --font:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --display:"Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --mono:"SFMono-Regular",Menlo,Consolas,monospace;
+  --shadow:0 6px 20px #0003;
+}
+:root[data-theme="light"]{
+  --page:#f4f1e8;--panel:#fbfaf6;--panel-2:#eeeae0;--panel-3:#e5dfd3;
+  --line:#d4ccbd;--ink:#172c3c;--muted:#485866;--quiet:#5c6d79;
+  --accent:#0b6f69;--positive:#1f754f;--negative:#b5423a;
+  --caution:#825a16;--info:#315f82;--shadow:0 6px 20px #172c3c0d;
+}
+body{font-family:var(--font)}
+h1,.segment-title strong{font-family:var(--display)}
+h1{font-weight:600;letter-spacing:-.035em}
+h2{font-weight:600;letter-spacing:-.02em}
+.topbar{border-bottom:2px solid var(--line)}
+.eyebrow{color:var(--accent)}
+.sidebar,.overview,.segment{border-radius:8px}
+.segment-head{background:var(--panel-2)}
+.segment-title strong{font-size:clamp(19px,2vw,23px);line-height:1.3}
+.metric{border-left:3px solid var(--accent);border-radius:6px}
+.metric strong{letter-spacing:-.035em}
+.tag,.tag-button{border-radius:999px}
+.tag{background:var(--panel-2)}
+.tag-button[aria-pressed="true"],.primary{background:var(--accent);border-color:var(--accent);color:var(--page)}
+.warning{border-left:3px solid var(--caution)}
+.table-wrap{border-radius:6px}
+th{letter-spacing:.025em}
+tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--panel-2) 42%,var(--panel))}
+.media-card,.chart-card{border-radius:8px}
+.source-link{border-radius:6px}
+.actions.header-actions{display:flex;width:auto}
+.header-actions .icon-button{display:inline-flex;align-items:center;justify-content:center;flex:0 0 44px;width:44px;height:44px;padding:10px;text-decoration:none}
+.icon-button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.theme-sun{display:none}
+:root[data-theme="dark"] .theme-sun{display:block}
+:root[data-theme="dark"] .theme-moon{display:none}
+.tag-button,button,.button{transition:background-color 120ms ease-out,border-color 120ms ease-out,color 120ms ease-out}
+@media(max-width:760px){.segment-title strong{font-size:18px}}
 </style>
 </head>
 <body>
 <header class="topbar"><div class="top-inner"><div>
   <div class="eyebrow">Research desk / Daily intelligence</div>
   <h1>Market Intelligence</h1>
-  <div class="meta"><span>{{REPORT_DATE}}</span><span>Research timestamp {{RESEARCH_TIMESTAMP_IST}} IST</span><span>{{MARKET_STATUS}}</span><span>Template v3.0</span></div>
-</div><div class="actions"><button id="themeToggle" type="button" aria-label="Toggle light and dark theme">Switch theme</button><button type="button" onclick="window.print()">Print / Save PDF</button></div></div></header>
+  <div class="meta"><span>{{REPORT_DATE}}</span><span>Research timestamp {{RESEARCH_TIMESTAMP_IST}} IST</span><span>{{MARKET_STATUS}}</span><span>Template v4.0</span></div>
+</div><div class="actions header-actions">
+  <a class="button icon-button" href="../index.html" aria-label="Back to home" title="Back to home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7M5 9v12h14V9M9 21v-8h6v8"/></svg></a>
+  <button class="icon-button" id="themeToggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode"><svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/></svg><svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+  <button class="icon-button" type="button" onclick="window.print()" aria-label="Print / Save PDF" title="Print / Save PDF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H3V9h18v9h-3M6 14h12v7H6Z"/><path d="M17 12h1"/></svg></button>
+</div></div></header>
+<section class="tag-panel" aria-labelledby="tagCloudHeading">
+  <div class="tag-panel-inner">
+    <div class="tag-heading"><h2 id="tagCloudHeading">Explore this report by topic</h2><div class="actions"><button id="expandAll" type="button">Expand all</button><button id="collapseAll" type="button">Collapse all</button></div></div>
+    <div class="tag-controls" id="tagCloud" role="group" aria-label="Filter report by one or more topics">
+      <button class="tag-button" type="button" data-tag="global-markets" aria-pressed="false">Global Markets</button>
+      <button class="tag-button" type="button" data-tag="indian-markets" aria-pressed="false">Indian Markets</button>
+      <button class="tag-button" type="button" data-tag="economy" aria-pressed="false">Economy</button>
+      <button class="tag-button" type="button" data-tag="geopolitics" aria-pressed="false">Geopolitics</button>
+      <button class="tag-button" type="button" data-tag="nifty" aria-pressed="false">NIFTY</button>
+      <button class="tag-button" type="button" data-tag="sensex" aria-pressed="false">SENSEX</button>
+      <button class="tag-button" type="button" data-tag="banknifty" aria-pressed="false">BANKNIFTY</button>
+      <button class="tag-button" type="button" data-tag="gold" aria-pressed="false">Gold</button>
+      <button class="tag-button" type="button" data-tag="silver" aria-pressed="false">Silver</button>
+      <button class="tag-button" type="button" data-tag="crude-oil" aria-pressed="false">Crude Oil</button>
+      <button class="tag-button" type="button" data-tag="natural-gas" aria-pressed="false">Natural Gas</button>
+      <button class="tag-button" type="button" data-tag="copper" aria-pressed="false">Copper</button>
+      <button class="tag-button" type="button" data-tag="usd-inr" aria-pressed="false">USD/INR</button>
+      <button class="tag-button" type="button" data-tag="forex" aria-pressed="false">Forex</button>
+      <button class="tag-button" type="button" data-tag="bonds" aria-pressed="false">Bonds</button>
+      <button class="tag-button" type="button" data-tag="stocks" aria-pressed="false">Stocks</button>
+      <button class="tag-button" type="button" data-tag="banking" aria-pressed="false">Banking</button>
+      <button class="tag-button" type="button" data-tag="it" aria-pressed="false">IT</button>
+      <button class="tag-button" type="button" data-tag="auto" aria-pressed="false">Auto</button>
+      <button class="tag-button" type="button" data-tag="energy" aria-pressed="false">Energy</button>
+      <button class="tag-button" type="button" data-tag="fii-dii" aria-pressed="false">FII/DII</button>
+      <button class="tag-button" type="button" data-tag="futures-options" aria-pressed="false">Futures &amp; Options</button>
+      <button class="tag-button" type="button" data-tag="open-interest" aria-pressed="false">Open Interest</button>
+      <button class="tag-button" type="button" data-tag="technical-analysis" aria-pressed="false">Technical Analysis</button>
+      <button class="tag-button" type="button" data-tag="forecasts" aria-pressed="false">Forecasts</button>
+      <button class="tag-button" type="button" data-tag="opportunities" aria-pressed="false">Opportunities</button>
+      <button class="tag-button" type="button" data-tag="risks" aria-pressed="false">Risks</button>
+      <button class="tag-button" type="button" data-tag="important-events" aria-pressed="false">Important Events</button>
+      <button class="tag-button" type="button" id="clearTagFilters">All / Clear filters</button>
+    </div>
+    <p class="filter-status" id="filterStatus" role="status" aria-live="polite"></p>
+    <p class="empty-state" id="filterEmpty" hidden>No report content matches these topics. Clear filters to see the full report.</p>
+  </div>
+</section>
 <div class="shell">
 <button class="mobile-menu-trigger" id="mobileMenuButton" type="button" aria-controls="reportNavigation" aria-expanded="false"><span class="menu-glyph" aria-hidden="true">☰</span><span>Report sections</span></button><button class="nav-backdrop" id="navBackdrop" type="button" aria-label="Close report navigation"></button><nav class="sidebar" id="reportNavigation" aria-label="Report sections"><div class="sidebar-title">REPORT INDEX · 10 SEGMENTS</div>
 <a href="#s01"><span class="nav-num">01</span> Market snapshot</a>
@@ -81,86 +202,87 @@ h1,.segment-head h2,.group-heading-text{
   <p><strong>Executive takeaway:</strong> {{EXECUTIVE_TAKEAWAY}}</p>
 </section>
 
-<section class="segment" id="s01"><div class="segment-head"><span class="segment-no">01</span><h2 class="segment-title">Market Snapshot &amp; Executive Intelligence</h2><span class="tag">OVERVIEW</span></div><div class="segment-body">
-<section class="group"><div class="group-title">1.1 Executive briefing</div><div class="group-content">{{EXECUTIVE_BRIEFING_HTML}}</div></section>
-<section class="group"><div class="group-title">1.2 Global and India market dashboard</div><div class="group-content">{{GLOBAL_INDIA_MARKET_DASHBOARD_HTML}}</div></section>
-<section class="group"><div class="group-title">1.3 Highest-impact developments and surprises</div><div class="group-content">{{HIGHEST_IMPACT_DEVELOPMENTS_HTML}}</div></section>
-</div></section>
+<details class="segment" id="s01" data-tags="global-markets indian-markets economy nifty sensex banknifty risks important-events" open><summary class="segment-head"><span class="segment-no">01</span><span class="segment-title"><strong>Market Snapshot &amp; Executive Intelligence</strong><span class="segment-summary">{{SECTION_01_SUMMARY}}</span></span><span class="tag">OVERVIEW</span><span class="segment-chevron" aria-hidden="true">⌄</span></summary><div class="segment-body">
+<section class="group" data-tags="global-markets indian-markets economy risks"><div class="group-title">1.1 Executive briefing</div><div class="group-content">{{EXECUTIVE_BRIEFING_HTML}}</div></section>
+<section class="group" data-tags="global-markets indian-markets nifty sensex banknifty"><div class="group-title">1.2 Global and India market dashboard</div><div class="group-content">{{GLOBAL_INDIA_MARKET_DASHBOARD_HTML}}{{MARKET_PERFORMANCE_CHART_HTML}}</div></section>
+<section class="group" data-tags="global-markets indian-markets economy risks important-events"><div class="group-title">1.3 Highest-impact developments and surprises</div><div class="group-content">{{HIGHEST_IMPACT_DEVELOPMENTS_HTML}}</div></section>
+</div></details>
 
-<section class="segment" id="s02"><div class="segment-head"><span class="segment-no">02</span><h2 class="segment-title">Global Economy, Macro &amp; Geopolitics</h2><span class="tag">GLOBAL</span></div><div class="segment-body">
-<section class="group"><div class="group-title">2.1 Major economies and central banks</div><div class="group-content">{{MAJOR_ECONOMIES_CENTRAL_BANKS_HTML}}</div></section>
-<section class="group"><div class="group-title">2.2 Growth, inflation, rates and liquidity</div><div class="group-content">{{MACRO_REGIME_DASHBOARD_HTML}}</div></section>
-<section class="group"><div class="group-title">2.3 Geopolitics, trade and policy</div><div class="group-content">{{GEOPOLITICS_TRADE_POLICY_HTML}}</div></section>
-<section class="group"><div class="group-title">2.4 Global event implications</div><div class="group-content">{{GLOBAL_EVENT_IMPLICATIONS_HTML}}</div></section>
-</div></section>
+<details class="segment" id="s02" data-tags="global-markets economy geopolitics bonds forex risks important-events"><summary class="segment-head"><span class="segment-no">02</span><span class="segment-title"><strong>Global Economy, Macro &amp; Geopolitics</strong><span class="segment-summary">{{SECTION_02_SUMMARY}}</span></span><span class="tag">GLOBAL</span><span class="segment-chevron" aria-hidden="true">⌄</span></summary><div class="segment-body">
+<section class="group" data-tags="global-markets economy"><div class="group-title">2.1 Major economies and central banks</div><div class="group-content">{{MAJOR_ECONOMIES_CENTRAL_BANKS_HTML}}</div></section>
+<section class="group" data-tags="economy bonds gold commodities"><div class="group-title">2.2 Growth, inflation, rates and liquidity</div><div class="group-content">{{MACRO_REGIME_DASHBOARD_HTML}}{{MACRO_HISTORY_CHARTS_HTML}}</div></section>
+<section class="group" data-tags="geopolitics important-events risks"><div class="group-title">2.3 Geopolitics, trade and policy</div><div class="group-content">{{GEOPOLITICS_TRADE_POLICY_HTML}}</div></section>
+<section class="group" data-tags="global-markets economy risks"><div class="group-title">2.4 Global event implications</div><div class="group-content">{{GLOBAL_EVENT_IMPLICATIONS_HTML}}</div></section>
+</div></details>
 
-<section class="segment" id="s03"><div class="segment-head"><span class="segment-no">03</span><h2 class="segment-title">Global Commodity Intelligence</h2><span class="tag">COMMODITIES</span></div><div class="segment-body">
-<section class="group"><div class="group-title">3.1 Crude oil</div><div class="group-content">{{CRUDE_ANALYSIS_HTML}}</div></section>
-<section class="group"><div class="group-title">3.2 Gold</div><div class="group-content">{{GOLD_ANALYSIS_HTML}}</div></section>
-<section class="group"><div class="group-title">3.3 Silver</div><div class="group-content">{{SILVER_ANALYSIS_HTML}}</div></section>
-<section class="group"><div class="group-title">3.4 Natural gas</div><div class="group-content">{{NATURAL_GAS_ANALYSIS_HTML}}</div></section>
-<section class="group"><div class="group-title">3.5 Copper and industrial metals</div><div class="group-content">{{INDUSTRIAL_METALS_ANALYSIS_HTML}}</div></section>
-<section class="group"><div class="group-title">3.6 Commodity comparison dashboard</div><div class="group-content">{{COMMODITY_COMPARISON_HTML}}</div></section>
-</div></section>
+<details class="segment" id="s03" data-tags="global-markets commodities crude-oil gold silver natural-gas copper forecasts risks"><summary class="segment-head"><span class="segment-no">03</span><span class="segment-title"><strong>Global Commodity Intelligence</strong><span class="segment-summary">{{SECTION_03_SUMMARY}}</span></span><span class="tag">COMMODITIES</span><span class="segment-chevron" aria-hidden="true">⌄</span></summary><div class="segment-body">
+<section class="group" data-tags="commodities crude-oil energy"><div class="group-title">3.1 Crude oil</div><div class="group-content">{{CRUDE_ANALYSIS_HTML}}</div></section>
+<section class="group" data-tags="commodities gold forecasts risks"><div class="group-title">3.2 Gold</div><div class="group-content">{{GOLD_ANALYSIS_HTML}}</div></section>
+<section class="group" data-tags="commodities silver forecasts risks"><div class="group-title">3.3 Silver</div><div class="group-content">{{SILVER_ANALYSIS_HTML}}</div></section>
+<section class="group" data-tags="commodities natural-gas energy"><div class="group-title">3.4 Natural gas</div><div class="group-content">{{NATURAL_GAS_ANALYSIS_HTML}}</div></section>
+<section class="group" data-tags="commodities copper"><div class="group-title">3.5 Copper and industrial metals</div><div class="group-content">{{INDUSTRIAL_METALS_ANALYSIS_HTML}}</div></section>
+<section class="group" data-tags="commodities crude-oil gold silver natural-gas copper forecasts"><div class="group-title">3.6 Commodity comparison dashboard</div><div class="group-content">{{COMMODITY_COMPARISON_HTML}}{{COMMODITY_CHARTS_HTML}}</div></section>
+</div></details>
 
-<section class="segment" id="s04"><div class="segment-head"><span class="segment-no">04</span><h2 class="segment-title">Forex, Bonds &amp; Liquidity</h2><span class="tag">CURRENCY / RATES</span></div><div class="segment-body">
-<section class="group"><div class="group-title">4.1 USD/INR</div><div class="group-content">{{USDINR_ANALYSIS_HTML}}</div></section>
-<section class="group"><div class="group-title">4.2 Other major currencies</div><div class="group-content">{{OTHER_FX_ANALYSIS_HTML}}</div></section>
-<section class="group"><div class="group-title">4.3 Bonds, yields and liquidity</div><div class="group-content">{{BONDS_YIELDS_LIQUIDITY_HTML}}</div></section>
-<section class="group"><div class="group-title">4.4 Cross-market rates dashboard</div><div class="group-content">{{CURRENCY_RATES_DASHBOARD_HTML}}</div></section>
-</div></section>
+<details class="segment" id="s04" data-tags="forex usd-inr bonds economy global-markets risks"><summary class="segment-head"><span class="segment-no">04</span><span class="segment-title"><strong>Forex, Bonds &amp; Liquidity</strong><span class="segment-summary">{{SECTION_04_SUMMARY}}</span></span><span class="tag">CURRENCY / RATES</span><span class="segment-chevron" aria-hidden="true">⌄</span></summary><div class="segment-body">
+<section class="group" data-tags="forex usd-inr"><div class="group-title">4.1 USD/INR</div><div class="group-content">{{USDINR_ANALYSIS_HTML}}{{USDINR_CHART_HTML}}</div></section>
+<section class="group" data-tags="forex"><div class="group-title">4.2 Other major currencies</div><div class="group-content">{{OTHER_FX_ANALYSIS_HTML}}</div></section>
+<section class="group" data-tags="bonds economy risks gold commodities"><div class="group-title">4.3 Bonds, yields and liquidity</div><div class="group-content">{{BONDS_YIELDS_LIQUIDITY_HTML}}{{BONDS_HISTORY_CHART_HTML}}</div></section>
+<section class="group" data-tags="forex usd-inr bonds"><div class="group-title">4.4 Cross-market rates dashboard</div><div class="group-content">{{CURRENCY_RATES_DASHBOARD_HTML}}</div></section>
+</div></details>
 
-<section class="segment" id="s05"><div class="segment-head"><span class="segment-no">05</span><h2 class="segment-title">Indian Equity Market Intelligence</h2><span class="tag">INDIA</span></div><div class="segment-body">
-<section class="group"><div class="group-title">5.1 Benchmark indices</div><div class="group-content">{{INDIA_BENCHMARK_INDICES_HTML}}</div></section>
-<section class="group"><div class="group-title">5.2 Sector performance and breadth</div><div class="group-content">{{SECTOR_PERFORMANCE_BREADTH_HTML}}</div></section>
-<section class="group"><div class="group-title">5.3 FII / DII and market participation</div><div class="group-content">{{FII_DII_MARKET_PARTICIPATION_HTML}}</div></section>
-<section class="group"><div class="group-title">5.4 India market drivers and outlook</div><div class="group-content">{{INDIA_MARKET_OUTLOOK_HTML}}</div></section>
-</div></section>
+<details class="segment" id="s05" data-tags="indian-markets nifty sensex banknifty stocks banking it auto energy fii-dii risks"><summary class="segment-head"><span class="segment-no">05</span><span class="segment-title"><strong>Indian Equity Market Intelligence</strong><span class="segment-summary">{{SECTION_05_SUMMARY}}</span></span><span class="tag">INDIA</span><span class="segment-chevron" aria-hidden="true">⌄</span></summary><div class="segment-body">
+<section class="group" data-tags="indian-markets nifty sensex banknifty technical-analysis"><div class="group-title">5.1 Benchmark indices</div><div class="group-content">{{INDIA_BENCHMARK_INDICES_HTML}}</div></section>
+<section class="group" data-tags="indian-markets stocks banking it auto energy"><div class="group-title">5.2 Sector performance and breadth</div><div class="group-content">{{SECTOR_PERFORMANCE_BREADTH_HTML}}{{SECTOR_BREADTH_CHARTS_HTML}}</div></section>
+<section class="group" data-tags="indian-markets fii-dii futures-options"><div class="group-title">5.3 FII / DII and market participation</div><div class="group-content">{{FII_DII_MARKET_PARTICIPATION_HTML}}{{FII_DII_CHART_HTML}}</div></section>
+<section class="group" data-tags="indian-markets stocks forecasts risks"><div class="group-title">5.4 India market drivers and outlook</div><div class="group-content">{{INDIA_MARKET_OUTLOOK_HTML}}</div></section>
+</div></details>
 
-<section class="segment" id="s06"><div class="segment-head"><span class="segment-no">06</span><h2 class="segment-title">Company News &amp; Equity Opportunities</h2><span class="tag">STOCK RADAR</span></div><div class="segment-body">
+<details class="segment" id="s06" data-tags="indian-markets stocks banking it auto energy opportunities risks"><summary class="segment-head"><span class="segment-no">06</span><span class="segment-title"><strong>Company News &amp; Equity Opportunities</strong><span class="segment-summary">{{SECTION_06_SUMMARY}}</span></span><span class="tag">STOCK RADAR</span><span class="segment-chevron" aria-hidden="true">⌄</span></summary><div class="segment-body">
 <div class="tools"><input id="stockSearch" type="search" placeholder="Search company, ticker or catalyst"><select id="impactFilter"><option value="">All impact types</option><option value="positive">Positive</option><option value="negative">Negative</option><option value="mixed">Mixed</option></select></div>
-<section class="group"><div class="group-title">6.1 Highest-impact corporate headlines</div><div class="group-content" id="stockTable">{{CORPORATE_HEADLINES_HTML}}</div></section>
-<section class="group"><div class="group-title">6.2 Earnings, guidance and financial quality</div><div class="group-content">{{EARNINGS_GUIDANCE_HTML}}</div></section>
-<section class="group"><div class="group-title">6.3 Orders, capex, M&amp;A and corporate actions</div><div class="group-content">{{CORPORATE_ACTIONS_HTML}}</div></section>
-<section class="group"><div class="group-title">6.4 Regulatory, legal and governance</div><div class="group-content">{{REGULATORY_GOVERNANCE_HTML}}</div></section>
-<section class="group"><div class="group-title">6.5 Sector-wise stock impact</div><div class="group-content">{{SECTOR_STOCK_IMPACT_HTML}}</div></section>
-<section class="group"><div class="group-title">6.6 Priority stock watchlist</div><div class="group-content">{{PRIORITY_STOCK_WATCHLIST_HTML}}</div></section>
-</div></section>
+<section class="group" data-tags="stocks important-events"><div class="group-title">6.1 Highest-impact corporate headlines</div><div class="group-content" id="stockTable">{{CORPORATE_HEADLINES_HTML}}</div></section>
+<section class="group" data-tags="stocks opportunities"><div class="group-title">6.2 Earnings, guidance and financial quality</div><div class="group-content">{{EARNINGS_GUIDANCE_HTML}}</div></section>
+<section class="group" data-tags="stocks opportunities"><div class="group-title">6.3 Orders, capex, M&amp;A and corporate actions</div><div class="group-content">{{CORPORATE_ACTIONS_HTML}}</div></section>
+<section class="group" data-tags="stocks risks important-events"><div class="group-title">6.4 Regulatory, legal and governance</div><div class="group-content">{{REGULATORY_GOVERNANCE_HTML}}</div></section>
+<section class="group" data-tags="stocks banking it auto energy opportunities"><div class="group-title">6.5 Sector-wise stock impact</div><div class="group-content">{{SECTOR_STOCK_IMPACT_HTML}}</div></section>
+<section class="group" data-tags="stocks opportunities risks"><div class="group-title">6.6 Priority stock watchlist</div><div class="group-content">{{PRIORITY_STOCK_WATCHLIST_HTML}}</div></section>
+</div></details>
 
-<section class="segment" id="s07"><div class="segment-head"><span class="segment-no">07</span><h2 class="segment-title">Futures, Options &amp; Open Interest</h2><span class="tag">DERIVATIVES</span></div><div class="segment-body">
-<section class="group"><div class="group-title">7.1 Index derivatives — NIFTY, SENSEX, BANKNIFTY</div><div class="group-content">{{INDEX_DERIVATIVES_HTML}}</div></section>
-<section class="group"><div class="group-title">7.2 MCX — Gold, Crude, Silver</div><div class="group-content">{{MCX_DERIVATIVES_HTML}}</div></section>
-<section class="group"><div class="group-title">7.3 OI interpretation and option-chain structure</div><div class="group-content">{{OI_OPTION_CHAIN_HTML}}</div></section>
-<section class="group"><div class="group-title">7.4 FII derivatives positioning</div><div class="group-content">{{FII_DERIVATIVES_HTML}}</div></section>
-<section class="group"><div class="group-title">7.5 Six-instrument conditional trade screen</div><div class="group-content">{{SIX_INSTRUMENT_TRADE_SCREEN_HTML}}</div></section>
-</div></section>
+<details class="segment" id="s07" data-tags="indian-markets futures-options open-interest nifty sensex banknifty commodities risks"><summary class="segment-head"><span class="segment-no">07</span><span class="segment-title"><strong>Futures, Options &amp; Open Interest</strong><span class="segment-summary">{{SECTION_07_SUMMARY}}</span></span><span class="tag">DERIVATIVES</span><span class="segment-chevron" aria-hidden="true">⌄</span></summary><div class="segment-body">
+<section class="group" data-tags="futures-options open-interest nifty sensex banknifty"><div class="group-title">7.1 Index derivatives — NIFTY, SENSEX, BANKNIFTY</div><div class="group-content">{{INDEX_DERIVATIVES_HTML}}</div></section>
+<section class="group" data-tags="futures-options open-interest commodities gold crude-oil silver"><div class="group-title">7.2 MCX — Gold, Crude, Silver</div><div class="group-content">{{MCX_DERIVATIVES_HTML}}</div></section>
+<section class="group" data-tags="futures-options open-interest technical-analysis"><div class="group-title">7.3 OI interpretation and option-chain structure</div><div class="group-content">{{OI_OPTION_CHAIN_HTML}}{{OPEN_INTEREST_CHART_HTML}}</div></section>
+<section class="group" data-tags="futures-options open-interest fii-dii"><div class="group-title">7.4 FII derivatives positioning</div><div class="group-content">{{FII_DERIVATIVES_HTML}}</div></section>
+<section class="group" data-tags="futures-options open-interest opportunities risks"><div class="group-title">7.5 Six-instrument conditional trade screen</div><div class="group-content">{{SIX_INSTRUMENT_TRADE_SCREEN_HTML}}</div></section>
+</div></details>
 
-<section class="segment" id="s08"><div class="segment-head"><span class="segment-no">08</span><h2 class="segment-title">Charts, Trends &amp; Market Structure</h2><span class="tag">TECHNICALS</span></div><div class="segment-body">
-<section class="group"><div class="group-title">8.1 Multi-timeframe technical dashboard</div><div class="group-content">{{MULTI_TIMEFRAME_TECHNICALS_HTML}}</div></section>
-<section class="group"><div class="group-title">8.2 Price action, levels and volatility</div><div class="group-content">{{PRICE_ACTION_LEVELS_VOLATILITY_HTML}}</div></section>
-<section class="group"><div class="group-title">8.3 Breakout / breakdown watch</div><div class="group-content">{{BREAKOUT_BREAKDOWN_HTML}}</div></section>
-</div></section>
+<details class="segment" id="s08" data-tags="indian-markets technical-analysis nifty sensex banknifty gold crude-oil forecasts"><summary class="segment-head"><span class="segment-no">08</span><span class="segment-title"><strong>Charts, Trends &amp; Market Structure</strong><span class="segment-summary">{{SECTION_08_SUMMARY}}</span></span><span class="tag">TECHNICALS</span><span class="segment-chevron" aria-hidden="true">⌄</span></summary><div class="segment-body">
+<section class="group" data-tags="technical-analysis nifty sensex banknifty gold crude-oil"><div class="group-title">8.1 Multi-timeframe technical dashboard</div><div class="group-content">{{MULTI_TIMEFRAME_TECHNICALS_HTML}}{{TECHNICAL_CANDLESTICK_CHART_HTML}}</div></section>
+<section class="group" data-tags="technical-analysis forecasts risks"><div class="group-title">8.2 Price action, levels and volatility</div><div class="group-content">{{PRICE_ACTION_LEVELS_VOLATILITY_HTML}}</div></section>
+<section class="group" data-tags="technical-analysis forecasts risks"><div class="group-title">8.3 Breakout / breakdown watch</div><div class="group-content">{{BREAKOUT_BREAKDOWN_HTML}}</div></section>
+</div></details>
 
-<section class="segment" id="s09"><div class="segment-head"><span class="segment-no">09</span><h2 class="segment-title">Quantitative Analysis, Strategy &amp; Forecasts</h2><span class="tag">OUTLOOK</span></div><div class="segment-body">
-<section class="group"><div class="group-title">9.1 Intermarket relationships and divergences</div><div class="group-content">{{INTERMARKET_ANALYSIS_HTML}}</div></section>
-<section class="group"><div class="group-title">9.2 Transparent quantitative scoring</div><div class="group-content">{{QUANTITATIVE_SCORING_HTML}}</div></section>
-<section class="group"><div class="group-title">9.3 Bull, base and bear scenarios</div><div class="group-content">{{FORECAST_SCENARIOS_HTML}}</div></section>
-<section class="group"><div class="group-title">9.4 Trade planning and risk/reward</div><div class="group-content">{{TRADE_PLANNING_HTML}}</div></section>
-<section class="group"><div class="group-title">9.5 Consolidated outlook</div><div class="group-content">{{CONSOLIDATED_OUTLOOK_HTML}}</div></section>
-</div></section>
+<details class="segment" id="s09" data-tags="global-markets indian-markets forecasts opportunities risks commodities gold crude-oil silver natural-gas copper usd-inr"><summary class="segment-head"><span class="segment-no">09</span><span class="segment-title"><strong>Quantitative Analysis, Strategy &amp; Forecasts</strong><span class="segment-summary">{{SECTION_09_SUMMARY}}</span></span><span class="tag">OUTLOOK</span><span class="segment-chevron" aria-hidden="true">⌄</span></summary><div class="segment-body">
+<section class="group" data-tags="global-markets indian-markets forecasts"><div class="group-title">9.1 Intermarket relationships and divergences</div><div class="group-content">{{INTERMARKET_ANALYSIS_HTML}}</div></section>
+<section class="group" data-tags="forecasts"><div class="group-title">9.2 Transparent quantitative scoring</div><div class="group-content">{{QUANTITATIVE_SCORING_HTML}}</div></section>
+<section class="group" data-tags="forecasts risks commodities gold crude-oil silver natural-gas copper usd-inr nifty sensex banknifty"><div class="group-title">9.3 Bull, base and bear scenarios</div><div class="group-content">{{FORECAST_SCENARIOS_HTML}}</div></section>
+<section class="group" data-tags="opportunities risks"><div class="group-title">9.4 Trade planning and risk/reward</div><div class="group-content">{{TRADE_PLANNING_HTML}}</div></section>
+<section class="group" data-tags="global-markets indian-markets forecasts risks"><div class="group-title">9.5 Consolidated outlook</div><div class="group-content">{{CONSOLIDATED_OUTLOOK_HTML}}</div></section>
+</div></details>
 
-<section class="segment" id="s10"><div class="segment-head"><span class="segment-no">10</span><h2 class="segment-title">Risk Monitoring, Events &amp; Performance</h2><span class="tag">CONTROL ROOM</span></div><div class="segment-body">
-<section class="group"><div class="group-title">10.1 Upcoming macro and market events</div><div class="group-content">{{UPCOMING_EVENTS_HTML}}</div></section>
-<section class="group"><div class="group-title">10.2 Corporate calendar</div><div class="group-content">{{CORPORATE_CALENDAR_HTML}}</div></section>
-<section class="group"><div class="group-title">10.3 Risk register</div><div class="group-content">{{RISK_REGISTER_HTML}}</div></section>
-<section class="group"><div class="group-title">10.4 Previous forecast performance</div><div class="group-content">{{FORECAST_PERFORMANCE_HTML}}</div></section>
-<section class="group"><div class="group-title">10.5 Final verdict</div><div class="group-content">{{FINAL_VERDICT_HTML}}</div></section>
-<section class="group"><div class="group-title">10.6 Closing market, stock and derivatives dashboards</div><div class="group-content">{{CLOSING_DASHBOARDS_HTML}}</div></section>
-</div></section>
+<details class="segment" id="s10" data-tags="risks important-events forecasts global-markets indian-markets commodities gold crude-oil silver natural-gas copper usd-inr"><summary class="segment-head"><span class="segment-no">10</span><span class="segment-title"><strong>Risk Monitoring, Events &amp; Performance</strong><span class="segment-summary">{{SECTION_10_SUMMARY}}</span></span><span class="tag">CONTROL ROOM</span><span class="segment-chevron" aria-hidden="true">⌄</span></summary><div class="segment-body">
+<section class="group" data-tags="important-events global-markets indian-markets"><div class="group-title">10.1 Upcoming macro and market events</div><div class="group-content">{{UPCOMING_EVENTS_HTML}}</div></section>
+<section class="group" data-tags="important-events stocks"><div class="group-title">10.2 Corporate calendar</div><div class="group-content">{{CORPORATE_CALENDAR_HTML}}</div></section>
+<section class="group" data-tags="risks global-markets indian-markets commodities gold crude-oil silver natural-gas copper usd-inr nifty sensex banknifty"><div class="group-title">10.3 Risk register</div><div class="group-content">{{RISK_REGISTER_HTML}}</div></section>
+<section class="group" data-tags="forecasts risks"><div class="group-title">10.4 Previous forecast performance</div><div class="group-content">{{FORECAST_PERFORMANCE_HTML}}{{FORECAST_PERFORMANCE_CHART_HTML}}</div></section>
+<section class="group" data-tags="global-markets indian-markets risks"><div class="group-title">10.5 Final verdict</div><div class="group-content">{{FINAL_VERDICT_HTML}}</div></section>
+<section class="group" data-tags="global-markets indian-markets futures-options open-interest"><div class="group-title">10.6 Closing market, stock and derivatives dashboards</div><div class="group-content">{{CLOSING_DASHBOARDS_HTML}}</div></section>
+</div></details>
 
-<section class="segment" id="sources"><div class="segment-head"><span class="segment-no">—</span><h2 class="segment-title">Sources, Methodology &amp; Data Limitations</h2></div><div class="segment-body">{{SOURCES_METHODOLOGY_LIMITATIONS_HTML}}</div></section>
+<section class="segment" id="sources" data-tags="risks important-events"><div class="segment-head"><span class="segment-no">—</span><h2 class="segment-title">Sources, Methodology &amp; Data Limitations</h2></div><div class="segment-body">{{SOURCES_METHODOLOGY_LIMITATIONS_HTML}}</div></section>
 </main></div>
 <footer>Market Intelligence · Research and analysis, not personalized investment advice. No trade is guaranteed. All market data must carry venue, contract, expiry, unit and timestamp.</footer>
+<button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">Back to top</button>
 
 <script>
 (function(){
@@ -169,12 +291,145 @@ h1,.segment-head h2,.group-heading-text{
  const saved=localStorage.getItem('mi-theme');
  const systemDark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
  root.dataset.theme=saved||(systemDark?'dark':'light');
- function labelTheme(){if(themeButton){const dark=root.dataset.theme==='dark';themeButton.textContent=dark?'Use light mode':'Use dark mode';themeButton.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');}}
+ function labelTheme(){if(themeButton){const dark=root.dataset.theme==='dark';const label=dark?'Switch to light mode':'Switch to dark mode';themeButton.setAttribute('aria-label',label);themeButton.setAttribute('title',label);}}
  if(themeButton){labelTheme();themeButton.addEventListener('click',function(){root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';localStorage.setItem('mi-theme',root.dataset.theme);labelTheme();});}
  const menu=document.getElementById('mobileMenuButton'), nav=document.getElementById('reportNavigation'), backdrop=document.getElementById('navBackdrop');
  function closeMenu(){body.classList.remove('body-nav-open');if(menu)menu.setAttribute('aria-expanded','false');}
  function openMenu(){body.classList.add('body-nav-open');if(menu)menu.setAttribute('aria-expanded','true');}
  if(menu&&nav&&backdrop){menu.addEventListener('click',function(){body.classList.contains('body-nav-open')?closeMenu():openMenu();});backdrop.addEventListener('click',closeMenu);nav.querySelectorAll('a').forEach(function(link){link.addEventListener('click',closeMenu);});document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMenu();});}
+})();
+</script>
+<script src="https://www.gstatic.com/charts/loader.js" async></script>
+<script>
+(function(){
+ const cloud=document.getElementById('tagCloud');
+ const status=document.getElementById('filterStatus');
+ const empty=document.getElementById('filterEmpty');
+ const sections=Array.from(document.querySelectorAll('main .segment[data-tags]'));
+ const groups=Array.from(document.querySelectorAll('main .group[data-tags]'));
+ const filterItems=Array.from(document.querySelectorAll('main [data-filter-item][data-tags]'));
+ const selected=new Set();
+ const labels={'fii-dii':'FII/DII','usd-inr':'USD/INR','it':'IT','banknifty':'BANKNIFTY','nifty':'NIFTY','sensex':'SENSEX','natural-gas':'Natural Gas','crude-oil':'Crude Oil','futures-options':'Futures & Options','open-interest':'Open Interest','technical-analysis':'Technical Analysis','important-events':'Important Events'};
+ const tagButtons=new Map(Array.from(cloud.querySelectorAll('[data-tag]')).map(function(button){return [button.dataset.tag,button];}));
+ function tagsOf(element){return (element.dataset.tags||'').toLowerCase().split(/\s+/).filter(Boolean);}
+ function labelFor(tag){return labels[tag]||tag.split('-').map(function(part){return part.charAt(0).toUpperCase()+part.slice(1);}).join(' ');}
+ document.querySelectorAll('main [data-tags]').forEach(function(element){
+  tagsOf(element).forEach(function(tag){
+   if(tagButtons.has(tag))return;
+   const button=document.createElement('button');
+   button.type='button';button.className='tag-button';button.dataset.tag=tag;button.setAttribute('aria-pressed','false');button.textContent=labelFor(tag);
+   cloud.insertBefore(button,document.getElementById('clearTagFilters'));
+   tagButtons.set(tag,button);
+  });
+ });
+ sections.filter(function(section){return section.tagName==='DETAILS';}).forEach(function(section){
+  const summary=section.querySelector(':scope > summary');
+  const tagList=document.createElement('span');
+  tagList.className='segment-tags';tagList.setAttribute('aria-label','Section topics');
+  const category=summary.querySelector(':scope > .tag');
+  if(category)tagList.appendChild(category);
+  tagsOf(section).slice(0,5).forEach(function(tag){
+   const chip=document.createElement('span');chip.className='tag';chip.textContent=labelFor(tag);tagList.appendChild(chip);
+  });
+  const chevron=summary.querySelector('.segment-chevron');
+  summary.insertBefore(tagList,chevron);
+ });
+ cloud.addEventListener('click',function(event){
+  const button=event.target.closest('[data-tag]');
+  if(!button)return;
+  const tag=button.dataset.tag;
+  if(selected.has(tag))selected.delete(tag);else selected.add(tag);
+  button.setAttribute('aria-pressed',String(selected.has(tag)));
+  update();
+ });
+ document.getElementById('clearTagFilters').addEventListener('click',function(){
+  selected.clear();
+  tagButtons.forEach(function(button){button.setAttribute('aria-pressed','false');});
+  update();
+ });
+ function matches(element){
+  if(selected.size===0)return true;
+  if(tagsOf(element).some(function(tag){return selected.has(tag);}))return true;
+  return Array.from(element.querySelectorAll('[data-tags]')).some(function(child){
+   return tagsOf(child).some(function(tag){return selected.has(tag);});
+  });
+ }
+ function update(){
+  filterItems.forEach(function(item){item.hidden=selected.size>0&&!tagsOf(item).some(function(tag){return selected.has(tag);});});
+  groups.forEach(function(group){group.hidden=!matches(group);});
+  sections.forEach(function(section){
+   const sectionGroups=Array.from(section.querySelectorAll('.group'));
+   const visibleGroups=sectionGroups.some(function(group){return !group.hidden;});
+   const visible=matches(section)&&(sectionGroups.length===0||visibleGroups);
+   section.hidden=!visible;
+   if(visible&&selected.size>0&&section.tagName==='DETAILS')section.open=true;
+  });
+  const visibleSections=sections.filter(function(section){return !section.hidden&&/^s\d{2}$/.test(section.id);}).length;
+  const totalSections=sections.filter(function(section){return /^s\d{2}$/.test(section.id);}).length;
+  const visibleGroups=groups.filter(function(group){return !group.hidden;}).length;
+  empty.hidden=visibleSections!==0;
+  status.textContent=selected.size
+   ?'Showing '+visibleGroups+' matching subsections across '+visibleSections+' of '+totalSections+' numbered sections. Multiple topics use OR matching.'
+   :'Showing all '+totalSections+' numbered sections, sources and methodology, and '+visibleGroups+' subsections.';
+  if(selected.size===0){sections.forEach(function(section){if(section.tagName==='DETAILS')section.open=section.id==='s01';});}
+  drawCharts();
+ }
+ document.getElementById('expandAll').addEventListener('click',function(){sections.forEach(function(section){if(section.tagName==='DETAILS'&&!section.hidden)section.open=true;});drawCharts();});
+ document.getElementById('collapseAll').addEventListener('click',function(){sections.forEach(function(section){if(section.tagName==='DETAILS')section.open=false;});});
+ document.querySelectorAll('#reportNavigation a').forEach(function(link){
+  link.addEventListener('click',function(){
+   const target=document.querySelector(link.getAttribute('href'));
+   if(target&&target.tagName==='DETAILS')target.open=true;
+  });
+ });
+ const backToTop=document.getElementById('backToTop');
+ backToTop.addEventListener('click',function(){window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});
+ function updateBackToTop(){backToTop.classList.toggle('is-visible',window.scrollY>420);}
+ window.addEventListener('scroll',updateBackToTop,{passive:true});
+ updateBackToTop();
+ document.querySelectorAll('main details.segment').forEach(function(section){section.addEventListener('toggle',drawCharts);});
+
+ function drawCharts(){
+  if(!window.google||!google.visualization)return;
+  document.querySelectorAll('.chart-card[data-chart-type]').forEach(function(card){
+   const canvas=card.querySelector('.chart-canvas');
+   const source=card.querySelector('.chart-data');
+   if(!canvas||!source||canvas.getBoundingClientRect().width<10)return;
+   try{
+    const rows=JSON.parse(source.textContent);
+    if(!Array.isArray(rows)||rows.length<2||!rows.every(Array.isArray))throw new Error('Chart data must be a non-empty table.');
+    const data=google.visualization.arrayToDataTable(rows);
+    const Chart=google.visualization[card.dataset.chartType];
+    if(typeof Chart!=='function')throw new Error('Unsupported Google Charts type.');
+    const chart=new Chart(canvas);
+    const options={title:card.dataset.chartTitle||'',width:Math.floor(canvas.getBoundingClientRect().width),height:300,legend:{position:'bottom'},chartArea:{left:70,top:35,width:'82%',height:'68%'},tooltip:{trigger:'focus'}};
+    if(card.dataset.chartUnits)options.vAxis={title:card.dataset.chartUnits};
+    google.visualization.events.addListener(chart,'ready',function(){card.dataset.chartReady='true';});
+    google.visualization.events.addListener(chart,'error',function(){card.dataset.chartReady='false';});
+    chart.draw(data,options);
+   }catch(error){
+    card.dataset.chartReady='false';
+    let message=card.querySelector('.chart-error');
+    if(!message){message=document.createElement('p');message.className='chart-error';message.setAttribute('role','status');card.appendChild(message);}
+    message.textContent='Interactive chart unavailable: '+error.message+' Refer to the data table below.';
+   }
+  });
+ }
+ const chartLoader=document.querySelector('script[src*="charts/loader.js"]');
+ let chartsRequested=false;
+ function loadCharts(){
+  if(chartsRequested||!window.google||!google.charts)return;
+  chartsRequested=true;
+  google.charts.load('current',{packages:['corechart']});
+  google.charts.setOnLoadCallback(drawCharts);
+ }
+ if(chartLoader){
+  chartLoader.addEventListener('load',loadCharts);
+  chartLoader.addEventListener('error',function(){document.querySelectorAll('.chart-card').forEach(function(card){card.dataset.chartReady='false';});});
+  loadCharts();
+ }
+ window.addEventListener('resize',drawCharts);
+ update();
 })();
 </script>
 </body></html>
