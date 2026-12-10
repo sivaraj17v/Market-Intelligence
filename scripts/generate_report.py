@@ -39,7 +39,7 @@ def request_report(api_key: str, report_date: str, research_time: str,
 You are the Market Intelligence research desk. Produce today's complete report by
 following the supplied master prompt, Markdown template, HTML template and design
 guide. Research current information using the enabled web_search tool. The report
-date is {report_date}; current Asia/Kolkata research cut-off is {research_time}.
+date is {report_date} (include this exact ISO date string in both report files); current Asia/Kolkata research cut-off is {research_time}.
 Use that exact date and cut-off consistently. Do not pretend unavailable data is
 verified. Preserve every one of the ten numbered sections and every required
 subsection. Keep all research, figures, dates, units, caveats and sources identical
