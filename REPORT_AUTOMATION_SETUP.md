@@ -23,7 +23,7 @@ The repository now has a separate GitHub Actions workflow for **report generatio
 2. Uses the OpenAI Responses API with web search to research and produce synchronized Markdown and HTML reports.
 3. Validates the date, timezone, all ten numbered sections, template placeholders, document structure and archive links.
 4. Updates the dated files and inserts the new archive card in `index.html`, keeping reports newest first.
-5. Commits the report pair and archive together. That push triggers the existing Pages deployment workflow.
+5. Commits the report pair and archive together, then deploys the committed site from a dependent job in this same workflow. This is intentional: pushes made with GitHub Actions' built-in token do not automatically trigger a second workflow. The existing Pages workflow remains unchanged and continues to handle ordinary/manual pushes.
 
 The script does not overwrite any report files if generation or validation fails. Existing dated reports and templates are otherwise left unchanged.
 
@@ -33,6 +33,6 @@ The script does not overwrite any report files if generation or validation fails
 - **401/403 from the API:** check that the key is active and its API project has billing/access enabled for the selected model.
 - **Model unavailable:** set the optional `OPENAI_MODEL` repository variable to a model enabled for your API project.
 - **Research or output validation fails:** open the failed run's logs. No report pair or archive update is committed by a failed run.
-- **Site not updated:** check the subsequent **Deploy Market Intelligence to GitHub Pages** run triggered by the report commit.
+- **Site not updated:** inspect the **Deploy** job in the **Generate Daily Market Intelligence Report** run. Ordinary pushes and manual Pages deployments continue to use **Deploy Market Intelligence to GitHub Pages**.
 
 A successful report-generation run and a successful Pages deployment are separate checks. The report is not considered published until the Pages deployment completes.
