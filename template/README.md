@@ -68,6 +68,7 @@ For company news, explain the actual business impact (sales, costs, margins, deb
 - On mobile, the section index opens as a slide-in drawer. Tapping a section or the backdrop closes it; Escape also closes it where supported.
 - All report sections and subsections remain in the page. Major sections use keyboard-accessible native accordions; the executive section is open by default. Print styles reveal every section and subsection.
 - Section headers keep the title and summary above wrapping topic tags, with the number and expand arrow aligned at the top.
+- One right-aligned Expand All / Collapse All button beside the topic heading toggles visible major sections, including on mobile. Its label follows manual accordion changes and tag filtering; it is disabled when no sections match.
 - Tag filters use OR matching, preserve parent context, announce result counts, and provide clear-filter and no-results states. Add relevant `data-tags` values to sections, subsections and filterable news items.
 - Google Charts are optional visualizations of already verified report data. Each chart needs a readable data-table fallback, source, timeframe, units and timestamp. Omit a chart if its data is incomplete.
 - Use comfortable spacing, clear heading levels, readable line lengths, large touch targets and visible keyboard focus.

@@ -50,8 +50,9 @@ h1,.segment-head h2,.group-heading-text{
 
 .tag-panel{max-width:1500px;margin:0 auto;padding:14px clamp(14px,2.5vw,36px) 0}
 .tag-panel-inner{padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius)}
-.tag-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
-.tag-heading h2{font-size:14px}
+.tag-heading{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+.tag-heading h2{flex:1;min-width:0;font-size:14px}
+.tag-heading>.actions{width:auto;flex:0 0 auto;margin-left:auto}
 .tag-controls{display:flex;flex-wrap:wrap;gap:7px}
 .tag-button{min-height:34px;padding:6px 10px;border-radius:999px;font-size:12px}
 .tag-button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--page)}
@@ -79,7 +80,7 @@ h1,.segment-head h2,.group-heading-text{
 .chart-card[data-chart-ready="true"] .chart-fallback{display:none}
 .back-to-top{position:fixed;right:18px;bottom:18px;z-index:50;min-height:38px;padding:7px 10px;border-radius:999px;font-size:12px;box-shadow:var(--shadow);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity 120ms ease-out,transform 120ms ease-out,visibility 120ms}
 .back-to-top.is-visible{opacity:1;visibility:visible;transform:translateY(0)}
-@media(max-width:760px){.tag-heading{align-items:flex-start;flex-direction:column}.tag-panel{padding:10px 11px 0}.chart-canvas{min-height:230px}.back-to-top{bottom:calc(72px + env(safe-area-inset-bottom))}}
+@media(max-width:760px){.tag-panel{padding:10px 11px 0}.chart-canvas{min-height:230px}.back-to-top{bottom:calc(72px + env(safe-area-inset-bottom))}}
 @media print{.tag-panel,.back-to-top,.segment-chevron{display:none!important}.segment[hidden],.group[hidden]{display:block!important}.group-content [data-filter-item][hidden]{display:revert!important}.segment:not([open])>.segment-body{display:block!important}.segment{break-inside:auto}.segment-head{border-bottom:1px solid var(--line)}.chart-fallback{display:block!important}}
 
 /* Market Intelligence Folio: warm editorial surfaces, cool data ink, restrained teal. */
@@ -141,7 +142,7 @@ tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--panel-2) 42%,var(
 </div></div></header>
 <section class="tag-panel" aria-labelledby="tagCloudHeading">
   <div class="tag-panel-inner">
-    <div class="tag-heading"><h2 id="tagCloudHeading">Explore this report by topic</h2><div class="actions"><button id="expandAll" type="button">Expand all</button><button id="collapseAll" type="button">Collapse all</button></div></div>
+    <div class="tag-heading"><h2 id="tagCloudHeading">Explore this report by topic</h2><div class="actions"><button id="toggleAll" type="button" title="Expand all visible report sections">Expand all</button></div></div>
     <div class="tag-controls" id="tagCloud" role="group" aria-label="Filter report by one or more topics">
       <button class="tag-button" type="button" data-tag="global-markets" aria-pressed="false">Global Markets</button>
       <button class="tag-button" type="button" data-tag="indian-markets" aria-pressed="false">Indian Markets</button>
@@ -372,10 +373,25 @@ tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--panel-2) 42%,var(
    ?'Showing '+visibleGroups+' matching subsections across '+visibleSections+' of '+totalSections+' numbered sections. Multiple topics use OR matching.'
    :'Showing all '+totalSections+' numbered sections, sources and methodology, and '+visibleGroups+' subsections.';
   if(selected.size===0){sections.forEach(function(section){if(section.tagName==='DETAILS')section.open=section.id==='s01';});}
+  updateDisclosureToggle();
   drawCharts();
  }
- document.getElementById('expandAll').addEventListener('click',function(){sections.forEach(function(section){if(section.tagName==='DETAILS'&&!section.hidden)section.open=true;});drawCharts();});
- document.getElementById('collapseAll').addEventListener('click',function(){sections.forEach(function(section){if(section.tagName==='DETAILS')section.open=false;});});
+ const toggleAll=document.getElementById('toggleAll');
+ function visibleDisclosures(){return sections.filter(function(section){return section.tagName==='DETAILS'&&!section.hidden;});}
+ function updateDisclosureToggle(){
+  const visible=visibleDisclosures();
+  const allOpen=visible.length>0&&visible.every(function(section){return section.open;});
+  toggleAll.textContent=allOpen?'Collapse all':'Expand all';
+  toggleAll.title=allOpen?'Collapse all visible report sections':'Expand all visible report sections';
+  toggleAll.disabled=visible.length===0;
+ }
+ toggleAll.addEventListener('click',function(){
+  const visible=visibleDisclosures();
+  const expand=!visible.every(function(section){return section.open;});
+  visible.forEach(function(section){section.open=expand;});
+  updateDisclosureToggle();
+  drawCharts();
+ });
  document.querySelectorAll('#reportNavigation a').forEach(function(link){
   link.addEventListener('click',function(){
    const target=document.querySelector(link.getAttribute('href'));
@@ -387,7 +403,7 @@ tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--panel-2) 42%,var(
  function updateBackToTop(){backToTop.classList.toggle('is-visible',window.scrollY>420);}
  window.addEventListener('scroll',updateBackToTop,{passive:true});
  updateBackToTop();
- document.querySelectorAll('main details.segment').forEach(function(section){section.addEventListener('toggle',drawCharts);});
+ document.querySelectorAll('main details.segment').forEach(function(section){section.addEventListener('toggle',function(){updateDisclosureToggle();drawCharts();});});
 
  function drawCharts(){
   if(!window.google||!google.visualization)return;
