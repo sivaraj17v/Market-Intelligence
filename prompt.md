@@ -16,6 +16,18 @@ Use current web research and prioritize primary/authoritative sources: EIA, FRED
 - Preserve all ten major template sections, every required subsection and the sources/methodology section. The lettered requirements below describe research coverage, not additional top-level report sections. If data is missing, retain the relevant subsection, label it **Unavailable**, explain why and identify what would resolve the gap.
 - Keep the reusable templates unchanged during routine report generation. In generated root-level HTML, point the home control to `./index.html`.
 
+## EVERY RUN: REFRESH BOTH DATED REPORT FILES
+
+- For a normal daily run, determine `YYYY-MM-DD` from the execution date in Asia/Kolkata. Create or update **both** corresponding root-level files: `YYYY-MM-DD.html` and `YYYY-MM-DD.md`. An existing file is not a reason to skip generation.
+- On every run, reread the current master prompt, templates and design guide. Build HTML from the current HTML scaffold, not from an old generated report's layout. Use the current Markdown scaffold for the matching Markdown report. Reusing verified prior research as context must not preserve obsolete styling, controls or markup.
+- On a same-day rerun, refresh the research through the new cut-off and replace both dated outputs with the synchronized, validated versions. Preserve the previous version in repository history or a timestamped backup before replacement. Preserve original forecast records and append revisions separately; never rewrite forecasts to match known outcomes.
+- Prepare and validate both outputs before replacing existing reports. If generation, validation or saving fails, keep the previous pair intact and report the failure explicitly. Do not claim completion after updating only the homepage, one format, the templates or a chat response.
+- Update the corresponding date's card in `index.html` with the actual research cut-off, summary, market status and data-quality notice after both files are saved. Add a card if absent, avoid duplicates, preserve other dates and keep reports newest first.
+- Leave other dated reports unchanged unless an archive rebuild is explicitly requested. For a presentation-only historical rebuild, use the requested date and current templates but preserve the original research cut-off, facts, sources and forecast history in both formats. Label the presentation rebuild time separately; never pass new information off as knowledge available at the old cut-off.
+- Verify that both target files exist, their report dates and research cut-offs agree, their content uses the current template structure and controls, and the archive links resolve to them.
+- If the execution environment cannot read repository files, research current sources or save the outputs, report the specific limitation and whether the run is blocked or partial. Never silently substitute an old report or imply that a chat response updated the repository.
+- Distinguish files generated/saved from website publication. Commit and push only when explicitly authorized by the task; claim deployment or live-site refresh only after verifying it. A deployment rerun alone does not regenerate reports.
+
 ## RESEARCH AND EVIDENCE WORKFLOW
 
 1. **Set one research cut-off.** State report date, Asia/Kolkata research time, market status, latest completed session for each relevant venue and a prominent data-quality summary. Do not mix sessions or time zones without explaining the difference.
