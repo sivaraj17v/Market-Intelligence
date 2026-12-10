@@ -1,4 +1,4 @@
-name: MI 2: Website Update
+name: "MI 2: Website Update"
 on:
   push:
     branches: [main]
