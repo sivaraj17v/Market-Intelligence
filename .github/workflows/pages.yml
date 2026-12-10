@@ -1,4 +1,4 @@
-name: Deploy Market Intelligence to GitHub Pages
+name: Market Intelligence | Website Publishing
 on:
   push:
     branches: [main]
