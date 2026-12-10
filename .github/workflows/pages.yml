@@ -1,4 +1,4 @@
-name: Market Intelligence Publishing
+name: MI 2: Website Update
 on:
   push:
     branches: [main]
