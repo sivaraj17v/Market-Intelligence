@@ -1,0 +1,51 @@
+name: Generate Daily Market Intelligence Report
+
+on:
+  schedule:
+    # 08:15 Asia/Kolkata (GitHub Actions cron is UTC); runs every day.
+    - cron: "45 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: market-intelligence-report-generation
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate and validate synchronized reports
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_MODEL: ${{ vars.OPENAI_MODEL || 'gpt-6.2-astra' }}
+          OPENAI_REASONING_EFFORT: ${{ vars.OPENAI_REASONING_EFFORT || 'high' }}
+        run: python scripts/generate_report.py
+
+      - name: Validate patch
+        run: git diff --check
+
+      - name: Commit report and archive
+        run: |
+          if [[ -z "$(git status --porcelain)" ]]; then
+            echo "No report changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- '*.md' '*.html'
+          git commit -m "Generate daily market intelligence report"
+          git push
