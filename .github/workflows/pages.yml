@@ -1,4 +1,4 @@
-name: Market Intelligence | Website Publishing
+name: Market Intelligence Publishing
 on:
   push:
     branches: [main]
