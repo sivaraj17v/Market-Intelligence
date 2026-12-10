@@ -1,4 +1,4 @@
-name: Generate Daily Market Intelligence Report
+name: Market Intelligence | Research & Report Generation
 
 on:
   schedule:
